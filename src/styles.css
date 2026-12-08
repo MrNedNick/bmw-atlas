@@ -1750,12 +1750,16 @@ td > span {
   text-decoration: underline;
 }
 .index-dialog {
+  position: fixed;
+  inset: 0;
   margin: auto;
   padding: 0;
   border: 0;
   border-radius: 8px;
   max-width: min(530px, calc(100vw - 32px));
   width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
   background: transparent;
   color: var(--ink);
 }
@@ -1786,12 +1790,19 @@ td > span {
 .index-modal > .primary-action {
   margin-top: 25px;
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  padding: 8px 14px;
+  white-space: normal;
 }
 .close-modal {
   position: absolute;
   top: 14px;
   right: 14px;
   color: var(--muted);
+  min-width: 24px;
+  min-height: 24px;
 }
 .toast {
   position: fixed;

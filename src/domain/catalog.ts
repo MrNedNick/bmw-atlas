@@ -137,6 +137,23 @@ export function matchesText(value: string, query: string) {
     .filter(Boolean)
     .every((word) => haystack.includes(word));
 }
+export function findIndexStory(
+  model: IndexModel,
+  families: readonly ModelFamily[],
+) {
+  const make = normalize(model.make);
+  const name = normalize(model.name);
+  if (!make || !name) return undefined;
+
+  const matches = families.filter((family) => {
+    if (normalize(family.brand) !== make) return false;
+    return [family.name, ...family.aliases].some((alias) => {
+      const label = normalize(alias);
+      return label === name || label === `${make} ${name}`;
+    });
+  });
+  return matches.length === 1 ? matches[0] : undefined;
+}
 export function familyMatches(
   f: ModelFamily,
   filters: Filters,

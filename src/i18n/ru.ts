@@ -283,6 +283,14 @@ export const ru = {
   "name.index.26de5a": "УКАЗАТЕЛЬ НАЗВАНИЙ",
   "bmw.name.index.b32efc": "Указатель BMW",
   "variant.names.nhtsa.vpic.e9daa8": "Названия модификаций · NHTSA vPIC",
+  "index.dialog.close": "Закрыть карточку индекса",
+  "index.dialog.label": "Индекс названий NHTSA",
+  "index.dialog.hasStory":
+    "Посмотрите поколения, обновления и двигатели этого семейства.",
+  "index.dialog.noStory":
+    "Эта модификация есть в индексе NHTSA. Её подробная история ещё не добавлена.",
+  "index.dialog.openStory": "Открыть историю BMW",
+  "index.dialog.browseStories": "Посмотреть доступные истории",
   "the.index.did.not.load.aedff6": "Индекс не загрузился",
   "retry.loading.f3a882": "Повторить загрузку",
   "loading.the.full.index.77f26d": "Загружаем полный индекс…",

@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   normalize,
+  findIndexStory,
   parseSelection,
   validateCatalog,
   formatVolume,
@@ -54,6 +55,19 @@ describe("catalogue boundaries", () => {
   it("normalizes accented names and Cyrillic without inventing aliases", () => {
     expect(normalize("Coupé  —  Ёж")).toBe("coupe еж");
     expect(normalize("BMW i3")).not.toBe(normalize("BMW 3"));
+  });
+  it("opens a history only for an unambiguous exact name or alias", () => {
+    const classic = { ...fixture(), name: "BMW 328", aliases: ["328"] };
+    const modern = { ...fixture(), id: "modern", aliases: ["328i", "i3"] };
+    const electric = { ...fixture(), id: "electric", aliases: ["i3"] };
+    const families = [classic, modern, electric];
+    const entry = { id: "index", make: "BMW", source: "source" };
+
+    expect(findIndexStory({ ...entry, name: "328" }, families)).toBe(classic);
+    expect(findIndexStory({ ...entry, name: "328i" }, families)).toBe(modern);
+    expect(findIndexStory({ ...entry, name: "i3" }, families)).toBeUndefined();
+    expect(findIndexStory({ ...entry, name: "28i" }, families)).toBeUndefined();
+    expect(findIndexStory({ ...entry, name: "" }, families)).toBeUndefined();
   });
   it("does not turn missing production into zero", () =>
     expect(formatVolume(null)).toBe("Нет подтверждённых данных"));

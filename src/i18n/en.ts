@@ -283,6 +283,14 @@ export const en: Record<keyof typeof ru, string> = {
   "name.index.26de5a": "NAME INDEX",
   "bmw.name.index.b32efc": "BMW name index",
   "variant.names.nhtsa.vpic.e9daa8": "Variant names · NHTSA vPIC",
+  "index.dialog.close": "Close index entry",
+  "index.dialog.label": "NHTSA name index",
+  "index.dialog.hasStory":
+    "Explore the generations, updates and engines in this model family.",
+  "index.dialog.noStory":
+    "This variant is listed in the NHTSA index. Its detailed history is still to come.",
+  "index.dialog.openStory": "Explore BMW",
+  "index.dialog.browseStories": "Browse available histories",
   "the.index.did.not.load.aedff6": "The index did not load",
   "retry.loading.f3a882": "Retry loading",
   "loading.the.full.index.77f26d": "Loading the full index…",

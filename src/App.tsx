@@ -40,6 +40,7 @@ import { sources } from "./data/sources";
 import {
   EMPTY_FILTERS,
   familyMatches,
+  findIndexStory,
   matchesText,
   type Filters,
   type IndexSnapshot,
@@ -262,6 +263,8 @@ export default function App() {
   const [notice, setNotice] = useState("");
   const dialogRef = useRef<HTMLDialogElement>(null);
   const indexOpener = useRef<HTMLButtonElement | null>(null);
+  const mainRef = useRef<HTMLElement>(null);
+  const focusMainOnNavigation = useRef(false);
   const searchRef = useRef<HTMLInputElement>(null);
   const pendingScroll = useRef<number | null>(null);
   const [faceliftSelection, setFaceliftSelection] = useState(0);
@@ -278,17 +281,17 @@ export default function App() {
     }
   }, [photoIndex]);
   useLayoutEffect(() => {
+    if (focusMainOnNavigation.current) {
+      mainRef.current?.focus({ preventScroll: true });
+      focusMainOnNavigation.current = false;
+    }
     if (pendingScroll.current === null) return;
     window.scrollTo({ top: pendingScroll.current, behavior: "instant" });
     pendingScroll.current = null;
   }, [state]);
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (indexDetail) dialog?.showModal();
-    return () => {
-      dialog?.close();
-      if (indexOpener.current?.isConnected) indexOpener.current.focus();
-    };
+    if (indexDetail && dialog && !dialog.open) dialog.showModal();
   }, [indexDetail]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -432,11 +435,23 @@ export default function App() {
     });
     window.scrollTo({ top: 0, behavior: "instant" });
   }
-  function showDetailedStories() {
+  function dismissIndexDetail() {
+    dialogRef.current?.close();
     setIndexDetail(null);
-    setShowFilters(false);
-    go("models");
+    indexOpener.current?.focus({ preventScroll: true });
   }
+  const indexStory = indexDetail
+    ? findIndexStory(indexDetail, families)
+    : undefined;
+  const storyDestination: Partial<PageState> = {
+    view: "models",
+    collection: "",
+    decade: "",
+    phase: "",
+    filters: { ...EMPTY_FILTERS },
+    family: indexStory?.id ?? "",
+    generation: indexStory ? defaults(indexStory) : "",
+  };
   const filtered = useMemo(
     () => families.filter((f) => familyMatches(f, state.filters, saved)),
     [state.filters, saved],
@@ -573,7 +588,7 @@ export default function App() {
           </div>
         </div>
       </header>
-      <main id="main" className="main-container">
+      <main id="main" className="main-container" ref={mainRef} tabIndex={-1}>
         <Suspense
           fallback={
             <p role="status">{language === "en" ? "Loading…" : "Загрузка…"}</p>
@@ -1417,40 +1432,53 @@ export default function App() {
           ref={dialogRef}
           className="index-dialog"
           aria-labelledby="index-title"
+          aria-describedby="index-description"
           onCancel={(event) => {
             event.preventDefault();
-            setIndexDetail(null);
+            dismissIndexDetail();
           }}
           onClick={(e) => {
-            if (e.target === e.currentTarget) setIndexDetail(null);
+            if (e.target === e.currentTarget) dismissIndexDetail();
           }}
         >
           <section className="index-modal">
             <button
               className="close-modal"
-              aria-label="Закрыть карточку индекса"
-              onClick={() => setIndexDetail(null)}
+              aria-label={t(language, "index.dialog.close")}
+              onClick={dismissIndexDetail}
               autoFocus
             >
               <X />
             </button>
-            <span className="eyebrow">НАЗВАНИЕ В КАТАЛОГЕ NHTSA</span>
+            <span className="eyebrow">{t(language, "index.dialog.label")}</span>
             <h2 id="index-title">
               {indexDetail.make}
               <br />
               {indexDetail.name}
             </h2>
-            <p>
-              Модель есть в поисковом индексе. Подробная история поколений,
-              рестайлингов и двигателей пока не добавлена.
+            <p id="index-description">
+              {t(
+                language,
+                indexStory ? "index.dialog.hasStory" : "index.dialog.noStory",
+              )}
             </p>
-            <div className="note">
-              <Database size={18} />
-              Мы не подставляем характеристики похожего автомобиля.
-            </div>
-            <Button className="primary-action" onClick={showDetailedStories}>
-              Посмотреть подробные истории
-            </Button>
+            <a
+              className="primary-action"
+              href={urlFor({ ...state, ...storyDestination })}
+              onClick={(event) => {
+                if (!plainLeftClick(event)) return;
+                event.preventDefault();
+                focusMainOnNavigation.current = true;
+                setShowFilters(false);
+                navigate(storyDestination);
+                window.scrollTo({ top: 0, behavior: "instant" });
+              }}
+            >
+              {indexStory
+                ? `${t(language, "index.dialog.openStory")} ${indexStory.name}`
+                : t(language, "index.dialog.browseStories")}
+              <ArrowRight size={17} aria-hidden="true" />
+            </a>
           </section>
         </dialog>
       )}
