@@ -15,7 +15,7 @@ An independent BMW encyclopedia covering generations, model-year updates, powert
 
 The catalog is expanding across historic and current BMW cars, M, i, X, Z, rare versions, race cars, concepts, and Motorrad. Missing information does not imply that a model, update, or powertrain did not exist. See the [data contract](docs/data-sources.md), [coverage plan](docs/coverage.md), and [catalog roadmap](docs/catalog-roadmap.md).
 
-The compact collection opens with collapsed filters. Historic BMW cars share one compact grid in the collection. Each cover links to its own model history, and saved models remain available in My garage. The separate **Ateliers** page introduces ALPINA, Hartge and AC Schnitzer, with their historical roles kept distinct. Its six B3 and B5 GT cards have separate photographs for each body style and phase, dated specifications and expandable image credits.
+The compact collection opens with collapsed filters. Historic BMW cars share one compact grid in the collection. Each cover links to its model history. Saved models have a direct link to My garage, and X5, X6 and X7 facelift pairs have shareable comparison links. The separate **Ateliers** page introduces ALPINA, Hartge and AC Schnitzer, with their historical roles kept distinct. Its six B3 and B5 GT cards have separate photographs for each body style and phase, dated specifications and expandable image credits.
 
 ## Development
 

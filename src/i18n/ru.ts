@@ -375,6 +375,15 @@ export const ru = {
   "model.history.53b783": "ИСТОРИЯ МОДЕЛИ",
   "in.my.garage.ed36cb": "В моём гараже",
   "add.to.garage.ccc6e8": "В мой гараж",
+  "garage.remove": "Убрать из гаража",
+  "garage.open": "Открыть мой гараж",
+  "garage.savedModels": "Сохранённые модели",
+  "garage.empty": "Гараж пока пуст",
+  "garage.noMatches": "Среди сохранённых моделей ничего не найдено",
+  "garage.clearFilters":
+    "Очистите поиск или сбросьте фильтры, чтобы увидеть сохранённые модели.",
+  "garage.bookmarkHint":
+    "Добавьте закладку на модель, чтобы потом найти её здесь.",
   "sources.on.this.screen.73bb0f": "источников на этом экране",
   "generations.79283b": "ПОКОЛЕНИЯ",
   "generation.selection.76670c": "Выбор поколения",

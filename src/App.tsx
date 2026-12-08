@@ -543,6 +543,17 @@ export default function App() {
     ([k, v]) => k !== "query" && k !== "savedOnly" && !!v,
   ).length;
   const hasCatalogFilters = Boolean(state.filters.query) || activeFilters > 0;
+  const garageHref = urlFor({
+    view: "catalog",
+    collection: "",
+    decade: "",
+    phase: "",
+    family: "",
+    generation: "",
+    comparison: "",
+    filters: { ...EMPTY_FILTERS, savedOnly: true },
+  });
+  const garageHasSavedModels = state.filters.savedOnly && saved.length > 0;
   return (
     <>
       <a className="skip" href="#main">
@@ -639,6 +650,7 @@ export default function App() {
                 saved={saved.includes(family.id)}
                 onSave={() => saveFamily(family.id)}
                 comparisonHref={comparisonHref}
+                garageHref={garageHref}
                 language={language}
               />
               <section
@@ -1079,7 +1091,7 @@ export default function App() {
                       <span className="eyebrow">ВЫБЕРИТЕ ОТПРАВНУЮ ТОЧКУ</span>
                       <h2>
                         {state.filters.savedOnly
-                          ? "Сохранённые модели"
+                          ? t(language, "garage.savedModels")
                           : "Исследуйте BMW"}
                       </h2>
                     </div>
@@ -1249,20 +1261,39 @@ export default function App() {
                       <Bookmark size={26} />
                       <h3>
                         {state.filters.savedOnly
-                          ? "Здесь будут ваши находки"
+                          ? t(
+                              language,
+                              garageHasSavedModels
+                                ? "garage.noMatches"
+                                : "garage.empty",
+                            )
                           : "Подробная история пока не найдена"}
                       </h3>
                       <p>
                         {state.filters.savedOnly
-                          ? "Добавьте интересную модель в гараж с помощью закладки."
+                          ? t(
+                              language,
+                              garageHasSavedModels
+                                ? "garage.clearFilters"
+                                : "garage.bookmarkHint",
+                            )
                           : "Попробуйте убрать часть фильтров или найти название в широком индексе ниже."}
                       </p>
                       <Button
                         variant="outline"
                         className="outline-action"
-                        onClick={() => go("models")}
+                        onClick={() =>
+                          garageHasSavedModels
+                            ? filters({ ...EMPTY_FILTERS, savedOnly: true })
+                            : go("models")
+                        }
                       >
-                        Показать все истории
+                        {t(
+                          language,
+                          garageHasSavedModels
+                            ? "collection.reset"
+                            : "all.models.a1334b",
+                        )}
                       </Button>
                     </div>
                   )}
@@ -1522,8 +1553,11 @@ export default function App() {
           </section>
         </dialog>
       )}
+      <p className="sr-only" role="status">
+        {notice}
+      </p>
       {notice && (
-        <div className="toast" role="status">
+        <div className="toast" aria-hidden="true">
           {notice}
         </div>
       )}

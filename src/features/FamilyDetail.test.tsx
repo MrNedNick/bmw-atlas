@@ -74,6 +74,28 @@ describe("FamilyDetail", () => {
     expect(html).toContain('href="/bmw-atlas/?compare=bmw-x5"');
     expect(html).toContain("Compare before and after the facelift");
   });
+
+  it("offers a direct garage link and a clear remove action after saving", () => {
+    const family = families.find((item) => item.id === "bmw-x5")!;
+    const model = (
+      <FamilyDetail
+        family={family}
+        generation={family.generations[0]}
+        onGeneration={() => undefined}
+        hrefForGeneration={(id) => `?generation=${id}`}
+        onBack={() => undefined}
+        saved
+        onSave={() => undefined}
+        language="en"
+        garageHref="/bmw-atlas/?saved=1"
+      />
+    );
+
+    const html = renderToStaticMarkup(model);
+    expect(html).toContain("Remove from garage");
+    expect(html).toContain('href="/bmw-atlas/?saved=1"');
+    expect(html).toContain("Open my garage");
+  });
 });
 
 it("keeps driving specifications together and production facts below the hero", () => {

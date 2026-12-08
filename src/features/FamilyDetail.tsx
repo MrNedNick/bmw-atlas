@@ -42,6 +42,7 @@ export function FamilyDetail({
   saved,
   onSave,
   comparisonHref,
+  garageHref,
   language = "ru",
 }: {
   family: ModelFamily;
@@ -52,6 +53,7 @@ export function FamilyDetail({
   saved: boolean;
   onSave: () => void;
   comparisonHref?: string;
+  garageHref?: string;
   language?: Language;
 }) {
   const isEnglish = language === "en";
@@ -61,7 +63,7 @@ export function FamilyDetail({
   const copy = {
     back: t(language, "all.models.a1334b"),
     history: t(language, "model.history.53b783"),
-    inGarage: t(language, "in.my.garage.ed36cb"),
+    removeGarage: t(language, "garage.remove"),
     addGarage: t(language, "add.to.garage.ccc6e8"),
     sourcesOnScreen: t(language, "sources.on.this.screen.73bb0f"),
     generations: t(language, "generations.79283b"),
@@ -275,12 +277,19 @@ export function FamilyDetail({
           )}
           <div className="hero-actions">
             <Button
-              className="primary-action"
+              variant={saved ? "outline" : "primary"}
+              className={saved ? "outline-action" : "primary-action"}
               startIcon={saved ? <Check size={16} /> : <Bookmark size={16} />}
               onClick={onSave}
             >
-              {saved ? copy.inGarage : copy.addGarage}
+              {saved ? copy.removeGarage : copy.addGarage}
             </Button>
+            {saved && garageHref && (
+              <a className="text-action" href={garageHref}>
+                {t(language, "garage.open")}
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            )}
             {comparisonHref && (
               <a className="text-action" href={comparisonHref}>
                 {t(language, "facelift.compareLink")}
