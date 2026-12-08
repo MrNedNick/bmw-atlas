@@ -365,6 +365,7 @@ export const ru = {
   "the.art.of.noticing.017b22": "ИСКУССТВО ЗАМЕЧАТЬ",
   "one.generation.two.expressions.391b7c": "Одно поколение. Два характера.",
   "choose.a.facelift.comparison.7ece6f": "Выбор рестайлинга для сравнения",
+  "facelift.compareLink": "Сравнить до и после рестайлинга",
   "a.facelift.is.a.chance.to.look.closer.start.with.04460e":
     "Рестайлинг — повод присмотреться. Начните с фар, а потом найдите то, что осталось прежним.",
   "after.lci.64e253": "ПОСЛЕ / LCI",

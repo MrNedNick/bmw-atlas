@@ -365,6 +365,7 @@ export const en: Record<keyof typeof ru, string> = {
   "the.art.of.noticing.017b22": "THE ART OF NOTICING",
   "one.generation.two.expressions.391b7c": "One generation. Two expressions.",
   "choose.a.facelift.comparison.7ece6f": "Choose a facelift comparison",
+  "facelift.compareLink": "Compare before and after the facelift",
   "a.facelift.is.a.chance.to.look.closer.start.with.04460e":
     "A facelift is a chance to look closer. Start with the lights, then notice what stayed the same.",
   "after.lci.64e253": "AFTER / LCI",

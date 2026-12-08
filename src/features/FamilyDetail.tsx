@@ -41,6 +41,7 @@ export function FamilyDetail({
   onBack,
   saved,
   onSave,
+  comparisonHref,
   language = "ru",
 }: {
   family: ModelFamily;
@@ -50,6 +51,7 @@ export function FamilyDetail({
   onBack: () => void;
   saved: boolean;
   onSave: () => void;
+  comparisonHref?: string;
   language?: Language;
 }) {
   const isEnglish = language === "en";
@@ -279,6 +281,12 @@ export function FamilyDetail({
             >
               {saved ? copy.inGarage : copy.addGarage}
             </Button>
+            {comparisonHref && (
+              <a className="text-action" href={comparisonHref}>
+                {t(language, "facelift.compareLink")}
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            )}
           </div>
         </div>
         <div className="detail-media-column">

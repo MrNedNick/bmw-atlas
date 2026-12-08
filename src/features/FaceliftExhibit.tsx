@@ -82,7 +82,11 @@ export function FaceliftExhibit({
           <span className="eyebrow">
             {t(language, "the.art.of.noticing.017b22")}
           </span>
-          <h2 id="facelift-exhibit-title">
+          <h2
+            id="facelift-exhibit-title"
+            tabIndex={-1}
+            className="scroll-mt-24"
+          >
             {t(language, "one.generation.two.expressions.391b7c")}
           </h2>
         </div>

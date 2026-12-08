@@ -57,6 +57,7 @@ import {
 import { gallerySelection } from "./features/media/gallery";
 import { VehiclePhoto } from "./features/media/VehiclePhoto";
 import { Exhibition } from "./features/Exhibition";
+import { faceliftExhibits } from "./features/FaceliftExhibit";
 import { LoadedFamilyDetail as FamilyDetail } from "./features/LoadedFamilyDetail";
 const number = (n: number) => new Intl.NumberFormat("ru-RU").format(n);
 const defaults = (f: ModelFamily) =>
@@ -83,6 +84,7 @@ interface PageState {
   decade: string;
   family: string;
   generation: string;
+  comparison: string;
   filters: Filters;
 }
 function readUrl(): PageState {
@@ -94,6 +96,7 @@ function readUrl(): PageState {
   if (filter.year && !/^\d{4}$/.test(filter.year)) filter.year = "";
   filter.savedOnly = q.get("saved") === "1";
   const v = q.get("view");
+  const comparison = q.get("compare") ?? "";
   return {
     view:
       v === "models" || v === "sources" || v === "photos" || v === "ateliers"
@@ -106,6 +109,9 @@ function readUrl(): PageState {
       : "",
     family: families.some((f) => f.id === family) ? family : "",
     generation: q.get("generation") ?? "",
+    comparison: faceliftExhibits.some((pair) => pair.family === comparison)
+      ? comparison
+      : "",
     filters: filter,
   };
 }
@@ -117,6 +123,7 @@ function urlFor(state: PageState) {
   if (state.collection) q.set("collection", state.collection);
   if (state.family) q.set("model", state.family);
   if (state.generation) q.set("generation", state.generation);
+  if (state.comparison) q.set("compare", state.comparison);
   for (const [key, value] of Object.entries(state.filters)) {
     if (key === "savedOnly") {
       if (value) q.set("saved", "1");
@@ -267,7 +274,6 @@ export default function App() {
   const focusMainOnNavigation = useRef(false);
   const searchRef = useRef<HTMLInputElement>(null);
   const pendingScroll = useRef<number | null>(null);
-  const [faceliftSelection, setFaceliftSelection] = useState(0);
   const [photoIndex, setPhotoIndex] = useState<number | null>(null);
   const photoDialog = useRef<HTMLDialogElement>(null);
   const photoOpener = useRef<HTMLElement | null>(null);
@@ -289,6 +295,13 @@ export default function App() {
     window.scrollTo({ top: pendingScroll.current, behavior: "instant" });
     pendingScroll.current = null;
   }, [state]);
+  useLayoutEffect(() => {
+    const url = readUrl();
+    if (!url.comparison || url.view !== "catalog" || url.family) return;
+    const heading = document.getElementById("facelift-exhibit-title");
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({ block: "start" });
+  }, []);
   useEffect(() => {
     const dialog = dialogRef.current;
     if (indexDetail && dialog && !dialog.open) dialog.showModal();
@@ -500,11 +513,32 @@ export default function App() {
     );
   }
   const family = families.find((f) => f.id === state.family);
+  const faceliftSelection = Math.max(
+    0,
+    faceliftExhibits.findIndex((pair) => pair.family === state.comparison),
+  );
   const generation =
     family?.generations.find((g) => g.id === state.generation) ??
     (family
       ? family.generations.find((g) => g.id === defaults(family))
       : undefined);
+  const comparisonPair = faceliftExhibits.find(
+    (pair) =>
+      pair.family === family?.id &&
+      (pair.before === generation?.id || pair.after === generation?.id),
+  );
+  const comparisonHref = comparisonPair
+    ? urlFor({
+        view: "catalog",
+        family: "",
+        generation: "",
+        phase: "",
+        collection: "",
+        decade: "",
+        comparison: comparisonPair.family,
+        filters: { ...EMPTY_FILTERS },
+      })
+    : undefined;
   const activeFilters = Object.entries(state.filters).filter(
     ([k, v]) => k !== "query" && k !== "savedOnly" && !!v,
   ).length;
@@ -604,6 +638,7 @@ export default function App() {
                 onBack={backToModels}
                 saved={saved.includes(family.id)}
                 onSave={() => saveFamily(family.id)}
+                comparisonHref={comparisonHref}
                 language={language}
               />
               <section
@@ -1007,7 +1042,12 @@ export default function App() {
                   onCollection={() => go("models")}
                   onRandom={surprise}
                   faceliftSelection={faceliftSelection}
-                  onFaceliftSelection={setFaceliftSelection}
+                  onFaceliftSelection={(index) =>
+                    navigate(
+                      { comparison: faceliftExhibits[index].family },
+                      true,
+                    )
+                  }
                   modelHref={(family, generation) =>
                     urlFor({ ...state, family, generation })
                   }
