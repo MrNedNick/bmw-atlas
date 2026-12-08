@@ -436,7 +436,7 @@ export default function App() {
       navigate({ view: "models", family: "", generation: "", phase: "" }, true);
     }
   }
-  function go(view: PageState["view"], garage = false) {
+  function go(view: PageState["view"]) {
     navigate({
       view,
       collection: "",
@@ -444,7 +444,7 @@ export default function App() {
       phase: "",
       family: "",
       generation: "",
-      filters: { ...EMPTY_FILTERS, savedOnly: garage },
+      filters: { ...EMPTY_FILTERS },
     });
     window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -543,7 +543,7 @@ export default function App() {
     ([k, v]) => k !== "query" && k !== "savedOnly" && !!v,
   ).length;
   const hasCatalogFilters = Boolean(state.filters.query) || activeFilters > 0;
-  const garageHref = urlFor({
+  const garageDestination: PageState = {
     view: "catalog",
     collection: "",
     decade: "",
@@ -552,7 +552,10 @@ export default function App() {
     generation: "",
     comparison: "",
     filters: { ...EMPTY_FILTERS, savedOnly: true },
-  });
+  };
+  const garageHref = urlFor(garageDestination);
+  const isGaragePage =
+    state.view === "catalog" && state.filters.savedOnly && !family;
   const garageHasSavedModels = state.filters.savedOnly && saved.length > 0;
   return (
     <>
@@ -581,15 +584,22 @@ export default function App() {
             >
               {text.models}
             </button>
-            <button
+            <a
               className={state.filters.savedOnly ? "active" : ""}
-              onClick={() => go("catalog", true)}
+              href={garageHref}
+              aria-current={isGaragePage ? "page" : undefined}
+              onClick={(event) => {
+                if (!plainLeftClick(event)) return;
+                event.preventDefault();
+                navigate(garageDestination);
+                window.scrollTo({ top: 0, behavior: "instant" });
+              }}
             >
               {text.garage}
               {saved.length > 0 && (
                 <span className="nav-count">{saved.length}</span>
               )}
-            </button>
+            </a>
             <a
               className={state.view === "ateliers" ? "active" : ""}
               href="?view=ateliers"
