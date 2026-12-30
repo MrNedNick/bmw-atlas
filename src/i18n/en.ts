@@ -1,5 +1,101 @@
 import type { ru } from "./ru";
 export const en: Record<keyof typeof ru, string> = {
+  "m3.timers": "Stopwatches",
+  "m3.run": "Start",
+  "m3.reset": "Reset",
+  "m3.replay": "Replay",
+  "m3.timing":
+    "Both clocks start together. Each stops at its generation’s quickest time to 100 km/h.",
+  "m3.copy": "Share comparison",
+  "m3.copied": "Link copied",
+  "m3.highlights": "Generation bests",
+  "m3.title": "M3 Evolution",
+  "m3.tag": "Six generations of the BMW M3",
+  "m3.open": "Explore the story",
+  "m3.compare": "Compare",
+  "m3.prev": "Previous generation",
+  "m3.next": "Next generation",
+  "m3.now": "present",
+  "m3.model": "Model details",
+  "m3.i4": "Inline-four",
+  "m3.i6": "Inline-six",
+  "m3.v8": "Naturally aspirated V8",
+  "m3.turbo": "Turbocharged six",
+  "m3.power": "Power",
+  "m3.torque": "Torque",
+  "m3.sprint": "0–100 km/h",
+  "m3.unit.power": "hp",
+  "m3.unit.torque": "Nm",
+  "m3.unit.sprint": "s",
+  "m3.body": "Body",
+  "m3.grille": "Grille",
+  "m3.lights": "Headlights",
+  "m3.detail": "Design focus",
+  "m3.left": "First M3",
+  "m3.right": "Second M3",
+  "m3.swap": "Swap generations",
+  "m3.side": "Face to face",
+  "m3.specs": "Specifications",
+  "m3.delta":
+    "Changes from the left car to the right compare peak power, peak torque and the quickest sprint.",
+  "m3.note":
+    "Ranges cover the variants in BMW M’s overview. Different versions may hold each record. BMW Atlas illustrations show one body style per generation. Scale and perspective vary.",
+  "m3.chart": "How the M3 changed",
+  "m3.peak": "Peak by generation",
+  "m3.quick": "Quickest time by generation",
+  "m3.jump": "Select a bar to explore that chapter.",
+  "m3.top": "Back to story",
+  "m3.e30.title": "From track to street",
+  "m3.e30.story":
+    "BMW needed 5,000 road cars to enter the M3 in the DTM. Only the doors and roof carried over from the standard 3 Series body.",
+  "m3.e30.body":
+    "A red stripe traces the Sport Evolution’s straight bumper. Notice how abruptly the arches flare out.",
+  "m3.e30.lights":
+    "Four exposed circles sit in a black panel that blends into the grille.",
+  "m3.e30.grille":
+    "Two slim chrome frames stand barely taller than the headlights.",
+  "m3.e36.title": "Two more cylinders",
+  "m3.e36.story":
+    "The long bonnet made room for the first straight-six in an M3. The range gained a saloon too. Look for the two door handles along the blue car’s flank.",
+  "m3.e36.body":
+    "Black trim draws a single line across the bumpers and both doors of the saloon.",
+  "m3.e36.lights":
+    "Each pair of round lamps now sits behind a rectangular cover.",
+  "m3.e36.grille":
+    "Body colour surrounds the grille and forms a narrow bridge between its two frames.",
+  "m3.e46.title": "8,000 rpm",
+  "m3.e46.story":
+    "The S54 spun to 8,000 rpm, yet delivered 80% of its peak torque at just 2,000. The lightweight CSL coupé crowned the range.",
+  "m3.e46.body":
+    "Head on, the trapezoidal lower intake sits between two round fog lights.",
+  "m3.e46.lights": "A scalloped lower edge follows the twin round lamps.",
+  "m3.e46.grille": "Vertical slats fill two broad frames with rounded corners.",
+  "m3.e90.title": "The only V8",
+  "m3.e90.story":
+    "For one generation BMW traded its straight-six for a V8. The S65 reached 8,300 rpm. The E90 saloon shown here shared the range with the E92 coupé and E93 convertible.",
+  "m3.e90.body":
+    "A raised centre section rises above the grille. Deep air ducts cut into the edges of the bumper.",
+  "m3.e90.lights":
+    "Amber rings surround two lenses. The outer corner sweeps up into the wing.",
+  "m3.e90.grille":
+    "The frames lean towards the centre and stretch out towards the headlights.",
+  "m3.f80.title": "Six cylinders, two turbos",
+  "m3.f80.story":
+    "The straight-six returned with turbocharging. Even the entry model’s 550 Nm beat the V8’s peak by 110 Nm. The saloon kept the M3 badge while the coupé and convertible became the M4.",
+  "m3.f80.body":
+    "The white paint picks out the sharp folds around the outer air intakes.",
+  "m3.f80.lights":
+    "Angular light signatures replace circles. The inner edge now meets the grille.",
+  "m3.f80.grille": "Black frames and vertical slats form a low, wide pair.",
+  "m3.g80.title": "Power to all four",
+  "m3.g80.story":
+    "For the first time, buyers could choose rear-wheel drive or M xDrive. The G80 saloon was joined by the first production M3 Touring, the G81.",
+  "m3.g80.body":
+    "A dark sill links the green saloon’s broad arches. A vertical vent sits just behind the front wheel.",
+  "m3.g80.lights":
+    "A strip of paint once again separates the slim headlights from the grille.",
+  "m3.g80.grille":
+    "The bars now run horizontally. Both halves stretch from the bonnet to the bottom of the bumper.",
   "chronology.family": "By family",
   "chronology.year": "By year",
   "chronology.jump": "Jump to decade",

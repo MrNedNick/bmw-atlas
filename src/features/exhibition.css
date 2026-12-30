@@ -325,3 +325,63 @@
     min-width: 96px;
   }
 }
+.m-stripes {
+  display: inline-block;
+  width: 1.55em;
+  height: 0.91em;
+  margin-inline: 0.22em 0.55em;
+  transform: skewX(-26deg);
+  background: linear-gradient(
+    90deg,
+    #6ac1ff 31%,
+    transparent 31% 34%,
+    #305bce 34% 65%,
+    transparent 65% 68%,
+    #ef3748 68%
+  );
+}
+.m3-promo {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: linear-gradient(105deg, #132641, #0c131ffa 60%, #222c3a);
+  color: #fff;
+  border-radius: 12px;
+  margin: 0 0 42px;
+  padding: 24px 32px;
+}
+.m3-promo span {
+  display: flex;
+  align-items: center;
+}
+.m3-promo span:first-child {
+  font-size: clamp(23px, 2.4vw, 36px);
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+.m3-promo b {
+  color: #abc2e3;
+  font-weight: 400;
+}
+.m3-promo span:last-child {
+  gap: 8px;
+  margin-left: auto;
+  font-size: 16px;
+}
+.m3-promo:hover span:last-child {
+  color: #8cc4ff;
+}
+@media (max-width: 740px) {
+  .m3-promo {
+    padding: 18px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .m3-promo span:first-child {
+    width: 100%;
+  }
+  .m3-promo b,
+  .m3-promo span:last-child {
+    font-size: 14px;
+  }
+}

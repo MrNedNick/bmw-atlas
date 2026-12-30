@@ -8,6 +8,7 @@ An independent BMW encyclopedia covering generations, model-year updates, powert
 
 ## Explore
 
+- [M3 Evolution](https://mrnednick.github.io/bmw-atlas/?view=m3) follows six generations from E30 to G80. [Compare their grilles](https://mrnednick.github.io/bmw-atlas/?view=m3&generation=bmw-m3-e30&against=bmw-m3-g80#m3-grille), switch to headlights, or pick another pair. The two stopwatches show the best published 0–100 km/h times in the [BMW M overview](https://www.bmw-m.com/en/topics/magazine-article-pool/bmw-m3-generationen.html). Select any bar in the chart to revisit that generation.
 - [Through the years](https://mrnednick.github.io/bmw-atlas/?spot=bmw-m1-e26) opens an eight-stop tour. Swipe the image, select a thumbnail or use the arrow keys on the strip. Each stop links to its full story.
 - [Browse by year](https://mrnednick.github.io/bmw-atlas/?view=models&order=year) groups versions by their first recorded year. The chart in Filters counts every version whose documented period includes the selected year. Overlapping generations can both appear. These counts describe the collection, not production volumes.
 - [Compare the E30 and G20](https://mrnednick.github.io/bmw-atlas/?view=models&model=bmw-3-series&generation=bmw-g20&against=bmw-e30). Change either photo, copy the URL to share the pair or switch to one photo for a closer look. Each picture shows an individual example. Camera angles, finishes and trim can differ.

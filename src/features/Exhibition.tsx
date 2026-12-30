@@ -2,7 +2,7 @@ import { TimeTour } from "./TimeTour";
 import { VehicleImage } from "./media/VehicleImage";
 import { t } from "../i18n";
 import { ArrowUpRight } from "lucide-react";
-import type { MouseEvent } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { families } from "../data/browser-catalog";
 import { FaceliftExhibit } from "./FaceliftExhibit";
 import type { Language } from "../lib/preferences";
@@ -42,6 +42,7 @@ function follow(event: MouseEvent<HTMLAnchorElement>, action: () => void) {
 }
 
 export function Exhibition({
+  storyLink,
   language,
   modelHref,
   onModel,
@@ -53,6 +54,7 @@ export function Exhibition({
   faceliftSelection,
   onFaceliftSelection,
 }: {
+  storyLink?: ReactNode;
   language: Language;
   modelHref: (family: string, generation: string) => string;
   onModel: (family: string, generation: string) => void;
@@ -78,6 +80,7 @@ export function Exhibition({
           onModel,
         }}
       />
+      {storyLink}
       <section className="museum-stories" aria-labelledby="discovery-title">
         <div className="section-heading">
           <div>

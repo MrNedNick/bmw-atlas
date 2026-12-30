@@ -58,7 +58,7 @@ export function useTheme() {
 
 export type Language = Locale;
 
-export function useLanguage() {
+export function useLanguage(view?: string) {
   const [language, setLanguage] = useState<Language>(() => {
     try {
       return localStorage.getItem("motor-atlas.language") === "ru"
@@ -70,13 +70,16 @@ export function useLanguage() {
   });
   useEffect(() => {
     document.documentElement.lang = language;
-    document.title = t(language, "page.title");
+    document.title =
+      view === "m3"
+        ? t(language, "m3.title") + " · BMW Atlas"
+        : t(language, "page.title");
     try {
       localStorage.setItem("motor-atlas.language", language);
     } catch {
       /* Language remains usable without storage. */
     }
-  }, [language]);
+  }, [language, view]);
   return {
     language,
     toggleLanguage: () =>

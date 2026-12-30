@@ -1,0 +1,895 @@
+.m3 {
+  --ice: #9fd1ff;
+  --left: var(--lime);
+  --right: #ff997e;
+  font-variant-numeric: tabular-nums;
+  padding-bottom: 60px;
+}
+[data-theme="light"] .m3 {
+  --right: #9b3b20;
+}
+.m3 section {
+  scroll-margin-top: 0;
+  outline: none;
+}
+.m3-head,
+.m3-heading,
+.m3-source,
+.m3-bottom,
+.m3-arrows,
+.m3-action,
+.m3-bottom a,
+.m3-head h1,
+.m3-source :is(button, a),
+.m3-viewer > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.m3-head {
+  padding: 18px 0;
+}
+.m3-head h1 {
+  font-size: clamp(23px, 2.1vw, 30px);
+  gap: 0;
+  font-weight: 600;
+}
+.m3-action,
+.m3-source :is(button, a) {
+  color: var(--lime);
+  font-size: 16px;
+  min-height: 44px;
+}
+.m3-stage {
+  position: relative;
+  isolation: isolate;
+  color: #f5f8ff;
+  background: #0a101a;
+  padding: clamp(28px, 3.2vw, 48px);
+  border-radius: 16px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 37% 1fr;
+  grid-template-rows: 1fr auto;
+  min-height: clamp(462px, 40vw, 530px);
+  touch-action: pan-y pinch-zoom;
+}
+.m3-car {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 70%;
+  z-index: -1;
+  background: radial-gradient(ellipse, #344052, transparent 71%);
+  cursor: zoom-in;
+}
+.m3-car picture {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(90deg, transparent 0%, black 24%);
+}
+.m3-car img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mask-image: linear-gradient(
+    transparent,
+    black 18%,
+    black 74%,
+    transparent 99%
+  );
+  animation: m3-arrive 0.6s ease-out both;
+}
+.m3-car span,
+.m3-arrows button,
+.m3-viewer > button,
+.m3-swap {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #ffffff54;
+  background: #0b152266;
+  transition: background 0.22s;
+}
+.m3-car span {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+}
+.m3-car:focus-visible {
+  outline-offset: -6px;
+}
+.m3-car:hover span,
+.m3-arrows button:hover,
+.m3-viewer > button:hover {
+  background: #ffffff35;
+}
+.m3-copy {
+  grid-column: 1;
+  align-self: center;
+}
+.m3-copy > div,
+.m3-records,
+.m3-caption p {
+  animation: m3-enter 0.42s ease-out both;
+}
+.m3-date {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 17px;
+  color: var(--ice);
+  letter-spacing: 0.08em;
+}
+.m3-date:before {
+  content: "";
+  width: 32px;
+  height: 2px;
+  background: currentColor;
+}
+.m3-copy h2 {
+  font-size: clamp(62px, 6.6vw, 93px);
+  font-weight: 600;
+  letter-spacing: -0.07em;
+  margin: 8px 0 20px;
+  white-space: nowrap;
+  line-height: 1;
+}
+.m3-copy h2 span {
+  color: var(--ice);
+  font-weight: 400;
+}
+.m3-copy h3 {
+  font-size: clamp(23px, 2vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.m3-copy p {
+  color: #c6d1de;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.52;
+  margin-top: 12px;
+  max-width: 38ch;
+  text-wrap: pretty;
+}
+.m3-motor {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  gap: 10px;
+  color: #c6d1de;
+  margin-top: 22px;
+}
+.m3-motor strong {
+  color: #fff;
+}
+.m3-block {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 3px;
+  color: var(--ice);
+}
+.m3-block i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  animation: m3-ignition 0.65s ease-in-out both;
+}
+.m3-v8 {
+  grid-template-rows: repeat(2, 1fr);
+  transform: skewX(-17deg);
+}
+.m3-bottom {
+  grid-column: 1;
+  align-self: end;
+  margin-top: 30px;
+}
+.m3-arrows {
+  font-size: 15px;
+  gap: 15px;
+}
+.m3-arrows span span {
+  color: #aab8ca;
+}
+.m3-bottom a {
+  color: var(--ice);
+  min-height: 44px;
+  font-size: 15px;
+  gap: 4px;
+}
+.m3-bottom a:hover,
+.m3-source :is(button, a):hover,
+.m3-action:hover {
+  text-decoration: underline;
+}
+.m3-records {
+  grid-column: 2;
+  align-self: end;
+  justify-self: center;
+  display: flex;
+  gap: clamp(22px, 4vw, 70px);
+  color: #d5e0ef;
+  font-size: 16px;
+  line-height: 1.2;
+  text-shadow: 0 1px 5px #000;
+  pointer-events: none;
+}
+.m3-records strong {
+  font-size: clamp(27px, 2.6vw, 38px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  color: white;
+}
+.m3-records small {
+  display: block;
+  font-size: 14px;
+  margin-top: 4px;
+}
+.m3-rail {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+.m3-rail button {
+  position: relative;
+  text-align: left;
+  overflow: hidden;
+}
+.m3-rail button:before,
+.m3-rail button:after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--line);
+  margin-bottom: 10px;
+}
+.m3-rail button:after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: var(--lime);
+  transition: transform 0.35s ease;
+}
+.m3-rail button[aria-pressed="true"]:after {
+  transform: scaleX(1);
+}
+.m3-rail img {
+  width: 100%;
+  object-fit: contain;
+  aspect-ratio: 1.6;
+  border-radius: 7px;
+  background: #141a22;
+  opacity: 0.76;
+  transition: opacity 0.25s ease;
+}
+.m3-rail button:is([aria-pressed="true"], :hover) img {
+  opacity: 1;
+}
+.m3-rail button[aria-pressed="true"] {
+  color: var(--lime);
+}
+.m3-rail span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 2px 0;
+  font-weight: 600;
+}
+.m3-rail small,
+.m3-plot small {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 400;
+}
+.m3-viewer {
+  position: fixed;
+  inset: 0;
+  background: #080e17;
+  color: white;
+  width: 100vw;
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  padding: 0;
+  border: 0;
+}
+body:has(.m3-viewer[open]) {
+  overflow: hidden;
+}
+.m3-viewer[open] {
+  display: flex;
+  flex-direction: column;
+}
+.m3-viewer img {
+  width: 100%;
+  height: 0;
+  flex: 1;
+  object-fit: contain;
+  touch-action: pan-y pinch-zoom;
+}
+.m3-viewer > button {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+}
+.m3-viewer > div {
+  padding: 16px clamp(16px, 4vw, 80px) max(env(safe-area-inset-bottom), 16px);
+}
+.m3-heading {
+  margin: 76px 0 30px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.m3-heading h2 {
+  font-size: clamp(32px, 3.5vw, 52px);
+  font-weight: 500;
+}
+.m3-tabs {
+  display: flex;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 4px;
+}
+.m3-tabs button {
+  font-size: 16px;
+  border-radius: 22px;
+  min-height: 42px;
+  padding: 6px 19px;
+  transition: background 0.2s;
+}
+.m3-tabs button:hover,
+.m3-swap:hover {
+  background: var(--raised);
+}
+.m3-tabs button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.m3-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  position: relative;
+  gap: 16px;
+}
+.m3-side select {
+  cursor: pointer;
+  min-height: 46px;
+  color: var(--left);
+  font-weight: 600;
+  padding: 0 8px 0 0;
+  max-width: 100%;
+  background: var(--bg);
+}
+.m3-right select {
+  color: var(--right);
+}
+.m3-right {
+  text-align: right;
+}
+.m3-swap {
+  position: absolute;
+  top: 1px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-color: var(--line);
+  background: var(--surface);
+}
+.m3-crop {
+  overflow: hidden;
+  border-radius: 12px;
+  aspect-ratio: 1.6;
+  background: #131821;
+  margin: 12px 0 18px;
+}
+.m3-crop div {
+  height: 100%;
+  transition: transform 0.68s cubic-bezier(0.22, 0.7, 0.25, 1);
+}
+.m3-crop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: m3-arrive 0.45s ease-out both;
+}
+.m3-caption {
+  text-align: left;
+  padding-right: 10%;
+  font-size: 17px;
+}
+.m3-caption span {
+  color: var(--soft);
+  margin-left: 8px;
+}
+.m3-caption p {
+  margin-top: 5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.m3-data {
+  margin-top: 38px;
+  border-bottom: 1px solid var(--line);
+}
+.m3-row {
+  display: grid;
+  grid-template-columns: 1fr 26% 1fr;
+  align-items: center;
+  text-align: center;
+  font-size: 16px;
+  padding: 19px 0;
+  border-top: 1px solid var(--line);
+}
+.m3-row strong {
+  font-size: 20px;
+  color: var(--left);
+  text-align: left;
+}
+.m3-row strong:last-child {
+  color: var(--right);
+  text-align: right;
+}
+.m3-row h3 {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.m3-row b {
+  display: block;
+  font-size: 19px;
+  font-weight: 500;
+}
+.m3-range {
+  text-align: left;
+  font-size: clamp(22px, 2vw, 30px);
+  letter-spacing: -0.035em;
+  --bar: var(--left);
+}
+.m3-range:last-child {
+  text-align: right;
+  --bar: var(--right);
+}
+.m3-range > div {
+  position: relative;
+  background: var(--line);
+  height: 7px;
+  border-radius: 9px;
+  margin-top: 8px;
+}
+.m3-range :is(b, i) {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: var(--bar);
+  border-radius: 9px;
+  transition:
+    width 0.55s,
+    left 0.55s;
+}
+.m3-range i {
+  opacity: 0.38;
+}
+.m3-history > p,
+.m3-note {
+  font-size: 16px;
+  color: var(--muted);
+  margin: 18px 0;
+  max-width: 90ch;
+}
+.m3-plot {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  background: repeating-linear-gradient(
+      to top,
+      transparent 0 calc(25% - 1px),
+      var(--line) calc(25% - 1px) 25%
+    )
+    top/100% calc(100% - 72px) no-repeat;
+  margin: 60px 0 32px;
+}
+.m3-plot button > div {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: clamp(145px, 18vw, 220px);
+  border-bottom: 1px solid var(--line);
+}
+.m3-plot span {
+  position: relative;
+  background: linear-gradient(var(--soft), transparent 135%);
+  width: 45%;
+  transition: height 0.6s cubic-bezier(0.3, 0.7, 0.3, 1);
+  border-radius: 6px 6px 0 0;
+}
+.m3-plot button:is(:hover, [aria-pressed="true"]) span {
+  background: linear-gradient(var(--lime), var(--surface) 128%);
+}
+.m3-plot button[aria-pressed="true"] {
+  color: var(--lime);
+}
+.m3-plot b {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 500;
+  font-size: 21px;
+}
+.m3-plot strong,
+.m3-plot small {
+  display: block;
+}
+.m3-plot strong {
+  margin-top: 10px;
+}
+.m3-source {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+@keyframes m3-enter {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+}
+@keyframes m3-arrive {
+  from {
+    opacity: 0.38;
+    filter: brightness(0.6);
+  }
+}
+@keyframes m3-ignition {
+  50% {
+    background: currentColor;
+    box-shadow: 0 0 7px currentColor;
+  }
+}
+@media (max-width: 1050px) {
+  .m3-stage {
+    grid-template-columns: 41% 1fr;
+    padding: 26px;
+  }
+  .m3-arrows {
+    gap: 9px;
+  }
+  .m3-rail {
+    gap: 8px;
+  }
+  .m3-copy h2 {
+    font-size: 6.8vw;
+  }
+  .m3-bottom a {
+    font-size: 14px;
+  }
+  .m3-car {
+    width: 66%;
+  }
+  .m3-records {
+    gap: 22px;
+  }
+}
+@media (max-width: 840px) {
+  .m3 section {
+    scroll-margin-top: 16px;
+  }
+  .m3-stage {
+    display: flex;
+    flex-direction: column;
+    padding: 0 20px 16px;
+    min-height: auto;
+  }
+  .m3-car {
+    position: relative;
+    order: 0;
+    margin-inline: -20px;
+    width: calc(100% + 40px);
+    height: clamp(190px, 57vw, 350px);
+  }
+  .m3-car picture {
+    mask-image: none;
+  }
+  .m3-car img {
+    mask-image: linear-gradient(black 74%, transparent);
+  }
+  .m3-car span {
+    top: 10px;
+    right: 10px;
+  }
+  .m3-copy {
+    width: 100%;
+    order: 1;
+  }
+  .m3-copy h2 {
+    font-size: clamp(38px, 9vw, 54px);
+    margin: 0 0 14px;
+  }
+  .m3-date {
+    float: right;
+    font-size: 14px;
+    margin-top: 10px;
+    letter-spacing: 0;
+  }
+  .m3-date:before {
+    display: none;
+  }
+  .m3-copy p {
+    max-width: none;
+    margin-top: 8px;
+    line-height: 1.42;
+  }
+  .m3-motor {
+    margin-top: 12px;
+    font-size: 15px;
+  }
+  .m3-records {
+    order: 2;
+    gap: 8px;
+    justify-content: space-between;
+    font-size: 13px;
+    width: 100%;
+    border-top: 1px solid #ffffff35;
+    padding-top: 12px;
+    margin-top: 16px;
+  }
+  .m3-records strong {
+    font-size: 24px;
+  }
+  .m3-records small {
+    font-size: 12px;
+  }
+  .m3-bottom {
+    order: 3;
+    align-self: stretch;
+    margin-top: 16px;
+  }
+  .m3-heading {
+    margin: 48px 0 20px;
+  }
+  .m3-caption {
+    padding: 0;
+    font-size: 15px;
+  }
+  .m3-caption span {
+    margin: 0;
+    display: block;
+  }
+}
+@media (max-width: 600px) {
+  .m3-head {
+    padding: 9px 0;
+  }
+  .m3-head h1 {
+    font-size: 21px;
+  }
+  .m3-action,
+  .m3-source :is(button, a) {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .m3-rail {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 12px;
+  }
+  .m3-rail span {
+    font-size: 15px;
+    margin-top: 2px;
+  }
+  .m3-rail small,
+  .m3-plot small {
+    font-size: 13px;
+  }
+  .m3-rail button:before {
+    margin-bottom: 6px;
+  }
+  .m3-tabs {
+    width: 100%;
+    gap: 0;
+  }
+  .m3-tabs button {
+    flex: auto;
+    font-size: 14px;
+    line-height: 1.15;
+    padding: 6px;
+  }
+  .m3-pair {
+    gap: 8px;
+  }
+  .m3-crop {
+    border-radius: 6px;
+    margin: 6px 0 12px;
+  }
+  .m3-side select {
+    font-size: 14px;
+    max-width: calc(100% - 20px);
+    padding: 0;
+  }
+  .m3-row {
+    font-size: 13px;
+    grid-template-columns: 1fr 33% 1fr;
+    line-height: 1.3;
+    padding: 14px 0;
+  }
+  .m3-range {
+    font-size: 18px;
+  }
+  .m3-row b {
+    font-size: 15px;
+    margin-top: 5px;
+  }
+  .m3-row h3,
+  .m3-row strong {
+    font-size: 14px;
+  }
+  .m3-history > p,
+  .m3-note {
+    font-size: 14px;
+  }
+  .m3-plot b,
+  .m3-plot strong {
+    font-size: 16px;
+  }
+  .m3-plot span {
+    width: 62%;
+  }
+  .m3-plot {
+    margin-top: 44px;
+  }
+}
+@media (max-width: 370px) {
+  .m3-head h1 {
+    font-size: 18px;
+  }
+  .m3-stage {
+    padding-inline: 13px;
+  }
+  .m3-car {
+    margin-inline: -13px;
+    width: calc(100% + 26px);
+  }
+  .m3-records small {
+    font-size: 11px;
+  }
+  .m3-records strong {
+    font-size: 21px;
+  }
+  .m3-motor {
+    gap: 6px;
+    font-size: 14px;
+  }
+  .m3-row h3 {
+    font-size: 12px;
+  }
+  .m3-row strong {
+    font-size: 13px;
+  }
+  .m3-copy h2 {
+    font-size: 34px;
+  }
+}
+.m3-timers {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: clamp(20px, 5vw, 70px);
+  align-items: center;
+  padding: clamp(20px, 3vw, 40px);
+  margin-top: 32px;
+  background: var(--surface);
+  border-radius: 16px;
+}
+.m3-timers h3 {
+  font-size: clamp(21px, 2.1vw, 30px);
+  font-weight: 500;
+}
+.m3-timers p {
+  margin: 12px 0 18px;
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 48ch;
+}
+.m3-timers button,
+.m3-share button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 28px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 16px;
+  padding: 10px 24px;
+  min-height: 44px;
+}
+.m3-dial {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  aspect-ratio: 1;
+  width: clamp(128px, 15vw, 184px);
+  color: var(--left);
+}
+.m3-dial:last-child {
+  color: var(--right);
+}
+.m3-dial svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 4;
+}
+.m3-dial circle:last-child {
+  stroke: currentColor;
+  transition: stroke-dashoffset 0.1s linear;
+}
+.m3-dial b {
+  font-size: 16px;
+}
+.m3-dial span {
+  font-size: clamp(24px, 3vw, 38px);
+  line-height: 1.2;
+  color: var(--ink);
+}
+.m3-share {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.m3-share button {
+  background: var(--surface);
+  color: var(--lime);
+  padding-inline: 16px;
+}
+.m3-share button:hover {
+  background: var(--raised);
+}
+.m3-share input {
+  font-size: 14px;
+  width: min(500px, 100%);
+  background: var(--bg);
+  padding: 10px;
+  border: 1px solid var(--line);
+}
+@media (max-width: 700px) {
+  .m3-timers {
+    grid-template-columns: 1fr 1fr;
+    justify-items: center;
+    gap: 16px;
+    padding: 18px 12px;
+  }
+  .m3-timers > div:first-child {
+    grid-column: span 2;
+    text-align: center;
+  }
+  .m3-timers p {
+    margin: 10px auto;
+    font-size: 14px;
+  }
+  .m3-timers button {
+    margin: auto;
+  }
+  .m3-dial {
+    width: min(36vw, 150px);
+  }
+}
+.m3-caption a {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--lime);
+  font-size: 14px;
+  min-height: 40px;
+}

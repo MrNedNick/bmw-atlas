@@ -1,5 +1,6 @@
 import { useSwipe } from "./features/media/Filmstrip";
 import { timeTour } from "./features/TimeTour";
+const M3Evolution = lazy(() => import("./features/m3/M3Evolution"));
 const AtelierGallery = lazy(() =>
   import("./features/AtelierGallery").then((module) => ({
     default: module.AtelierGallery,
@@ -84,7 +85,7 @@ interface PageState {
   spot?: string;
   chronological?: boolean;
   against?: string;
-  view: "catalog" | "models" | "sources" | "photos" | "ateliers";
+  view: "catalog" | "models" | "sources" | "photos" | "ateliers" | "m3";
   phase: "" | "facelift";
   collection: string;
   decade: string;
@@ -109,7 +110,11 @@ function readUrl(): PageState {
     against: q.get("against") ?? undefined,
     spot: timeTour.find((entry) => entry.generation.id === spot)?.generation.id,
     view:
-      v === "models" || v === "sources" || v === "photos" || v === "ateliers"
+      v === "models" ||
+      v === "sources" ||
+      v === "m3" ||
+      v === "photos" ||
+      v === "ateliers"
         ? v
         : "catalog",
     decade: /^(19|20)\d0$/.test(q.get("decade") ?? "") ? q.get("decade")! : "",
@@ -135,7 +140,8 @@ function urlFor(state: PageState) {
   if (state.phase) q.set("phase", state.phase);
   if (state.collection) q.set("collection", state.collection);
   if (state.family) q.set("model", state.family);
-  if (state.family && state.against) q.set("against", state.against);
+  if ((state.family || state.view === "m3") && state.against)
+    q.set("against", state.against);
   if (state.generation) q.set("generation", state.generation);
   if (state.comparison) q.set("compare", state.comparison);
   for (const [key, value] of Object.entries(state.filters)) {
@@ -358,7 +364,7 @@ export default function App() {
   }, [indexDetail]);
   const { saved, toggle } = useSaved(families.map((f) => f.id)),
     { theme, toggleTheme } = useTheme(),
-    { language, toggleLanguage } = useLanguage();
+    { language, toggleLanguage } = useLanguage(state.view);
   const text = {
     skip: t(language, "skip.to.content.e64281"),
     catalog: t(language, "bmw.atlas.catalog.c8726f"),
@@ -421,7 +427,8 @@ export default function App() {
   }, [notice]);
   function navigate(patch: Partial<PageState>, replace = false) {
     const next = { ...state, ...patch };
-    if (next.family !== state.family) next.against = undefined;
+    if (next.family !== state.family || next.view !== state.view)
+      next.against = undefined;
     const currentHistory = historyState();
     if (replace) {
       history.replaceState(currentHistory, "", urlFor(next));
@@ -605,6 +612,37 @@ export default function App() {
     comparison: "",
     filters: { ...EMPTY_FILTERS, savedOnly: true },
   };
+  const m3Destination: PageState = {
+    view: "m3",
+    family: "",
+    generation: family?.id === "bmw-m3" ? (generation?.id ?? "") : "",
+    phase: "",
+    decade: "",
+    collection: "",
+    comparison: "",
+    filters: { ...EMPTY_FILTERS },
+  };
+  const m3Link = (
+    <a
+      className="m3-promo"
+      href={urlFor(m3Destination)}
+      onClick={(event) => {
+        if (!plainLeftClick(event)) return;
+        event.preventDefault();
+        focusMainOnNavigation.current = true;
+        navigate(m3Destination);
+      }}
+    >
+      <span>
+        <i className="m-stripes" />
+        {t(language, "m3.title")}
+      </span>
+      <b>E30 → G80</b>
+      <span>
+        {t(language, "m3.open")} <ArrowUpRight size={19} />
+      </span>
+    </a>
+  );
   const garageHref = urlFor(garageDestination);
   const isGaragePage =
     state.view === "catalog" && state.filters.savedOnly && !family;
@@ -733,6 +771,7 @@ export default function App() {
                 garageHref={garageHref}
                 language={language}
               />
+              {family.id === "bmw-m3" && m3Link}
               <section
                 className="next-exhibits"
                 aria-labelledby="next-exhibits-title"
@@ -790,6 +829,18 @@ export default function App() {
                 </div>
               </section>
             </>
+          ) : state.view === "m3" ? (
+            <M3Evolution
+              language={language}
+              generation={state.generation}
+              against={state.against}
+              onChange={(generation, against) =>
+                navigate({ generation, against }, true)
+              }
+              onModel={(generation) =>
+                navigate({ view: "models", family: "bmw-m3", generation })
+              }
+            />
           ) : state.view === "ateliers" ? (
             <AtelierGallery language={language} />
           ) : state.view === "models" ? (
@@ -1130,6 +1181,7 @@ export default function App() {
             <div className="page-enter">
               {!state.filters.savedOnly ? (
                 <Exhibition
+                  storyLink={m3Link}
                   spot={state.spot ?? ""}
                   onSpot={(spot) => navigate({ spot }, true)}
                   language={language}
