@@ -1,3 +1,4 @@
+import { timeTour } from "./features/TimeTour";
 const AtelierGallery = lazy(() =>
   import("./features/AtelierGallery").then((module) => ({
     default: module.AtelierGallery,
@@ -78,6 +79,7 @@ const familyById = Object.fromEntries(
   families.map((family) => [family.id, family]),
 ) as Record<string, ModelFamily>;
 interface PageState {
+  spot?: string;
   view: "catalog" | "models" | "sources" | "photos" | "ateliers";
   phase: "" | "facelift";
   collection: string;
@@ -96,8 +98,10 @@ function readUrl(): PageState {
   if (filter.year && !/^\d{4}$/.test(filter.year)) filter.year = "";
   filter.savedOnly = q.get("saved") === "1";
   const v = q.get("view");
+  const spot = q.get("spot");
   const comparison = q.get("compare") ?? "";
   return {
+    spot: timeTour.find((entry) => entry.generation.id === spot)?.generation.id,
     view:
       v === "models" || v === "sources" || v === "photos" || v === "ateliers"
         ? v
@@ -117,6 +121,8 @@ function readUrl(): PageState {
 }
 function urlFor(state: PageState) {
   const q = new URLSearchParams();
+  if (state.spot && state.view === "catalog" && !state.filters.savedOnly)
+    q.set("spot", state.spot);
   if (state.view !== "catalog") q.set("view", state.view);
   if (state.decade) q.set("decade", state.decade);
   if (state.phase) q.set("phase", state.phase);
@@ -1054,6 +1060,8 @@ export default function App() {
             <div className="page-enter">
               {!state.filters.savedOnly ? (
                 <Exhibition
+                  spot={state.spot ?? ""}
+                  onSpot={(spot) => navigate({ spot }, true)}
                   language={language}
                   collectionHref={urlFor({
                     ...state,

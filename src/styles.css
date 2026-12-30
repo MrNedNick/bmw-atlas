@@ -2601,41 +2601,6 @@ td > span {
   --lime: #245b70;
   --green: #245b70;
 }
-.museum-hero {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: 0.85fr 1.35fr;
-  gap: clamp(28px, 4vw, 72px);
-  align-items: center;
-  padding: 64px 0 56px;
-  overflow: hidden;
-}
-.museum-cover-art {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.2;
-  filter: saturate(0.72) contrast(1.08);
-  pointer-events: none;
-}
-.museum-intro,
-.museum-exhibit {
-  position: relative;
-}
-.museum-intro h1 {
-  font-size: clamp(42px, 4.5vw, 72px);
-  margin: 25px 0;
-  line-height: 1.08;
-}
-.museum-intro > p {
-  max-width: 37ch;
-  color: var(--muted);
-  font-size: 20px;
-}
 .museum-cta {
   display: inline-flex;
   align-items: center;
@@ -2655,60 +2620,6 @@ td > span {
 .museum-cta:hover {
   background: var(--lime);
   transform: translateY(-2px);
-}
-.museum-note {
-  display: block;
-  color: var(--soft);
-  font-size: 14px;
-  margin-top: 24px;
-}
-.museum-exhibit {
-  display: block;
-  min-width: 0;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  overflow: hidden;
-}
-.exhibit-topline {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 18px 24px;
-  color: var(--soft);
-  font-size: 12px;
-  letter-spacing: 0.12em;
-}
-.museum-exhibit img {
-  width: 100%;
-  aspect-ratio: 16/10;
-  object-fit: contain;
-  display: block;
-}
-.exhibit-caption {
-  display: flex;
-  gap: 24px;
-  justify-content: space-between;
-  align-items: center;
-  padding: 24px 28px 30px;
-}
-.exhibit-caption span {
-  color: var(--soft);
-  font-size: 14px;
-}
-.exhibit-caption h2 {
-  font-size: 38px;
-  margin: 6px 0 10px;
-}
-.exhibit-caption p {
-  color: var(--muted);
-  font-size: 17px;
-  max-width: 44ch;
-}
-.museum-exhibit:hover .round-arrow {
-  background: var(--lime);
-  color: var(--bg);
-  border-color: var(--lime);
 }
 .museum-stories {
   padding: 38px 0 60px;
@@ -2915,17 +2826,6 @@ td > span {
   font-size: 28px;
 }
 @media (max-width: 1000px) {
-  .museum-hero {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    padding-top: 40px;
-  }
-  .museum-intro > p {
-    max-width: 55ch;
-  }
-  .museum-intro h1 br {
-    display: none;
-  }
   .discovery-grid {
     gap: 18px;
   }
@@ -2934,33 +2834,12 @@ td > span {
   }
 }
 @media (max-width: 760px) {
-  .museum-hero {
-    padding: 28px 0 36px;
-  }
-  .museum-intro h1 {
-    font-size: 44px;
-  }
-  .museum-intro > p,
   .all-models-page .page-heading > p {
     font-size: 18px;
   }
   .museum-cta {
     padding: 14px 20px;
     gap: 12px;
-    font-size: 16px;
-  }
-  .exhibit-topline {
-    padding: 14px 16px;
-    font-size: 10px;
-  }
-  .exhibit-caption {
-    padding: 20px;
-    gap: 12px;
-  }
-  .exhibit-caption h2 {
-    font-size: 32px;
-  }
-  .exhibit-caption p {
     font-size: 16px;
   }
   .museum-stories {
@@ -3039,37 +2918,6 @@ td > span {
   margin: auto;
 }
 @media (max-width: 760px) {
-  .museum-hero {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 20px;
-  }
-  .museum-intro {
-    display: contents;
-  }
-  .museum-intro > .eyebrow {
-    order: 0;
-  }
-  .museum-intro h1 {
-    order: 1;
-    margin: 0;
-    font-size: 40px;
-  }
-  .museum-exhibit {
-    order: 2;
-  }
-  .museum-intro > p {
-    order: 3;
-  }
-  .museum-intro > .museum-cta {
-    order: 4;
-    margin-top: 0;
-    align-self: flex-start;
-  }
-  .museum-intro > .museum-note {
-    display: none;
-  }
   .all-models-page .page-heading {
     padding-top: 28px;
     padding-bottom: 10px;
@@ -3106,24 +2954,6 @@ td > span {
   border-top: 1px solid var(--line);
 }
 
-.museum-random {
-  display: inline-flex;
-  gap: 10px;
-  align-items: center;
-  font-size: 16px;
-  color: var(--muted);
-  padding: 12px 0;
-  margin-top: 10px;
-}
-.museum-random:hover {
-  color: var(--lime);
-}
-.museum-random:disabled {
-  opacity: 0.5;
-}
-.museum-intro .museum-random {
-  display: flex;
-}
 .collection-random {
   margin: -6px 0 22px;
 }
@@ -3260,11 +3090,6 @@ td > span {
   overflow: hidden;
 }
 @media (max-width: 760px) {
-  .museum-intro > .museum-random {
-    order: 5;
-    margin: -12px 0 0;
-    align-self: flex-start;
-  }
   .facelift-exhibit {
     padding: 30px 0 36px;
   }
@@ -4180,7 +4005,6 @@ td > span {
   padding-top: 3rem;
 }
 .vehicle-photo picture,
-.museum-exhibit picture,
 .discovery-image picture {
   display: contents;
 }

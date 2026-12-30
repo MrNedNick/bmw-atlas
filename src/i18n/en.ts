@@ -1,5 +1,24 @@
 import type { ru } from "./ru";
 export const en: Record<keyof typeof ru, string> = {
+  "tour.title": "Through the years",
+  "tour.prev": "Previous exhibit",
+  "tour.next": "Next exhibit",
+  "tour.bmw-r32-1923":
+    "Two cylinders pointing outwards and a shaft in place of a chain. The first silhouette of BMW Motorrad.",
+  "tour.bmw-328-roadster":
+    "Under the roadster’s long bonnet sat a straight-six with a new aluminium cylinder head.",
+  "tour.bmw-507-roadster":
+    "Hand-built aluminium curves wrapped around a V8. Only 251 of these roadsters were made.",
+  "tour.bmw-m1-e26":
+    "Giugiaro’s wedge. A straight-six behind the seats. The first car developed entirely by BMW Motorsport.",
+  "tour.bmw-m3-e30":
+    "Look at the flared arches. Beneath the familiar outline of a 3 Series lies the basis for a DTM racer.",
+  "tour.bmw-x5-e53":
+    "A high driving position, permanent all-wheel drive and independent suspension. The original X5.",
+  "tour.bmw-i8-i12-lci":
+    "The updated coupé gained a more powerful electric drive and a new companion, the open-top i8 Roadster.",
+  "tour.bmw-m5-g90":
+    "For the first time in an M5, an electric motor works alongside the petrol V8.",
   "dossier.bmw-8-g15.3":
     "The double-bubble roof contour recalls classic sports coupés. A carbon-fibre roof was optional.",
   "dossier.bmw-8-g15.4":

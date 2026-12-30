@@ -3,15 +3,19 @@ import type { Photo } from "../../domain/catalog";
 export function VehicleImage({
   photo,
   compact = false,
+  thumbnail = false,
   ...props
 }: Omit<ImgHTMLAttributes<HTMLImageElement>, "src"> & {
   photo: Photo;
   compact?: boolean;
+  thumbnail?: boolean;
 }) {
   const base = import.meta.env.BASE_URL;
-  const sizes = compact
-    ? "(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw"
-    : "(max-width: 900px) 100vw, 60vw";
+  const sizes = thumbnail
+    ? "150px"
+    : compact
+      ? "(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw"
+      : "(max-width: 900px) 100vw, 60vw";
   const stem = photo.url
     .split("/")
     .at(-1)!

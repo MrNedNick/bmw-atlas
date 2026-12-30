@@ -1,6 +1,7 @@
+import { TimeTour } from "./TimeTour";
 import { VehicleImage } from "./media/VehicleImage";
 import { t } from "../i18n";
-import { ArrowRight, ArrowUpRight, Shuffle } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { MouseEvent } from "react";
 import { families } from "../data/browser-catalog";
 import { FaceliftExhibit } from "./FaceliftExhibit";
@@ -47,6 +48,8 @@ export function Exhibition({
   collectionHref,
   onCollection,
   onRandom,
+  spot,
+  onSpot,
   faceliftSelection,
   onFaceliftSelection,
 }: {
@@ -56,83 +59,25 @@ export function Exhibition({
   collectionHref: string;
   onCollection: () => void;
   onRandom: () => void;
+  spot: string;
+  onSpot: (id: string) => void;
   faceliftSelection: number;
   onFaceliftSelection: (index: number) => void;
 }) {
-  const hero = families.find((f) => f.id === "bmw-m1")!.generations[0];
   return (
     <div className="exhibition">
-      <section className="museum-hero" aria-labelledby="museum-title">
-        <img
-          className="museum-cover-art"
-          src={
-            import.meta.env.BASE_URL + "images/bmw-atlas-exhibition-cover.webp"
-          }
-          alt=""
-          aria-hidden="true"
-          fetchPriority="high"
-        />
-        <div className="museum-intro">
-          <span className="eyebrow">
-            BMW ATLAS / {t(language, "the.collection.71e618")}
-          </span>
-          <h1 id="museum-title">
-            {t(language, "more.than.aa3aed")} <br />
-            <em>{t(language, "a.machine.7a5c92")}</em>
-          </h1>
-          <p>
-            {t(
-              language,
-              "design.character.and.the.details.that.make.a.bmw.b160e2",
-            )}
-          </p>
-          <a
-            className="museum-cta"
-            href={collectionHref}
-            onClick={(e) => follow(e, onCollection)}
-          >
-            {t(language, "explore.the.collection.de801b")}
-            <ArrowRight size={20} />
-          </a>
-          <button className="museum-random" onClick={onRandom}>
-            <Shuffle size={17} />
-            {t(language, "surprise.me.ea464f")}
-          </button>
-          <span className="museum-note">
-            {t(language, "cars.motorcycles.from.1923.to.today.7ac203")}
-          </span>
-        </div>
-        <a
-          className="museum-exhibit"
-          href={modelHref("bmw-m1", hero.id)}
-          onClick={(e) => follow(e, () => onModel("bmw-m1", hero.id))}
-        >
-          <div className="exhibit-topline">
-            <span>{t(language, "in.the.spotlight.7abdbd")}</span>
-            <span>01 / BMW M</span>
-          </div>
-          <VehicleImage
-            photo={hero.photo!}
-            alt={hero.photo!.subject}
-            fetchPriority="high"
-          />
-          <div className="exhibit-caption">
-            <div>
-              <span>1978 — 1981 · E26</span>
-              <h2>BMW M1</h2>
-              <p>
-                {t(
-                  language,
-                  "giugiaro.s.wedge.a.straight.six.behind.the.seats.002fbf",
-                )}
-              </p>
-            </div>
-            <span className="round-arrow">
-              <ArrowUpRight />
-            </span>
-          </div>
-        </a>
-      </section>
+      <TimeTour
+        {...{
+          language,
+          spot,
+          onSpot,
+          onRandom,
+          collectionHref,
+          onCollection,
+          modelHref,
+          onModel,
+        }}
+      />
       <section className="museum-stories" aria-labelledby="discovery-title">
         <div className="section-heading">
           <div>

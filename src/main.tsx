@@ -1,6 +1,7 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
+import "./features/exhibition.css";
 const root = document.getElementById("root")!;
 import("./App")
   .then(({ default: App }) => {
