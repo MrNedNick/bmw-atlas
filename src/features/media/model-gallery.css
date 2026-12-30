@@ -228,8 +228,10 @@ html:has(.model-viewer[open]) {
   .model-viewer[open] {
     gap: 6px;
   }
-  .viewer-stage {
+  .viewer-stage,
+  .viewer-stage:has(figure + figure) {
     flex-direction: row;
+    min-height: 145px;
   }
 }
 .model-picker .filmstrip {

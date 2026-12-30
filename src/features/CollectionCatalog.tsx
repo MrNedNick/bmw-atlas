@@ -98,11 +98,13 @@ export function CollectionCatalog({
   onOpen,
   hrefFor,
   inputRef,
+  onReady,
   expanded,
   onExpandedChange,
 }: {
   expanded: boolean;
   onExpandedChange: (expanded: boolean) => void;
+  onReady?: () => void;
   inputRef?: RefObject<HTMLInputElement | null>;
   families: ModelFamily[];
   selection: CollectionSelection;
@@ -116,6 +118,7 @@ export function CollectionCatalog({
   const filtersRef = useRef<HTMLElement>(null);
   const [outside, setOutside] = useState(false);
   useEffect(() => {
+    onReady?.();
     const observer = new IntersectionObserver(([entry]) =>
       setOutside(entry.boundingClientRect.bottom < 0),
     );

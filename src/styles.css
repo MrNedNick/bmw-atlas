@@ -3861,3 +3861,60 @@ td > span {
   right: 0.75rem;
   z-index: 1;
 }
+.search-trigger {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--muted);
+  border-radius: 50%;
+}
+.search-trigger:hover {
+  background: var(--raised);
+  color: var(--lime);
+}
+.photo-viewer > img {
+  touch-action: pan-y pinch-zoom;
+  animation: tour-light 0.32s ease-out both;
+}
+@media (min-width: 761px) and (max-width: 1070px) {
+  .header-inner {
+    gap: 12px;
+    padding-inline: 20px;
+  }
+  .header-inner nav {
+    gap: 14px;
+  }
+  .header-right {
+    gap: 8px;
+  }
+  .header-right .about-link {
+    display: none;
+  }
+}
+@media (min-width: 761px) and (max-width: 860px) {
+  .header-inner nav :is(a, button) {
+    font-size: 14px;
+  }
+  .header-inner nav {
+    gap: 10px;
+  }
+  .header-right {
+    gap: 4px;
+  }
+  .brand {
+    font-size: 21px;
+    gap: 6px;
+  }
+  .brand sup {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  .header-right {
+    gap: 3px;
+  }
+  .brand {
+    font-size: 19px;
+  }
+}

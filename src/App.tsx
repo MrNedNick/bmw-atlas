@@ -1,3 +1,4 @@
+import { useSwipe } from "./features/media/Filmstrip";
 import { timeTour } from "./features/TimeTour";
 const AtelierGallery = lazy(() =>
   import("./features/AtelierGallery").then((module) => ({
@@ -14,6 +15,7 @@ import {
   lazy,
   Suspense,
   useEffect,
+  useEffectEvent,
   useLayoutEffect,
   useMemo,
   useState,
@@ -285,6 +287,21 @@ export default function App() {
   const mainRef = useRef<HTMLElement>(null);
   const focusMainOnNavigation = useRef(false);
   const searchRef = useRef<HTMLInputElement>(null);
+
+  const pendingSearch = useRef(false);
+  function openSearch() {
+    if (searchRef.current) {
+      searchRef.current.scrollIntoView({
+        block: "center",
+        behavior: "instant",
+      });
+      searchRef.current.focus({ preventScroll: true });
+    } else {
+      pendingSearch.current = true;
+      go("models");
+    }
+  }
+  const searchShortcut = useEffectEvent(openSearch);
   const pendingScroll = useRef<number | null>(null);
   const [photoIndex, setPhotoIndex] = useState<number | null>(null);
   const photoDialog = useRef<HTMLDialogElement>(null);
@@ -326,10 +343,14 @@ export default function App() {
         !(e.target instanceof HTMLTextAreaElement) &&
         !(e.target instanceof HTMLSelectElement) &&
         !(e.target instanceof HTMLElement && e.target.isContentEditable) &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        !document.querySelector("dialog[open]") &&
         !indexDetail
       ) {
         e.preventDefault();
-        searchRef.current?.focus();
+        searchShortcut();
       }
     };
     window.addEventListener("keydown", key);
@@ -525,6 +546,13 @@ export default function App() {
       ),
     [state.collection, state.filters.query, state.phase],
   );
+  const swipePhoto = useSwipe((direction) =>
+    setPhotoIndex((current) =>
+      current === null
+        ? null
+        : (current + direction + galleryEntries.length) % galleryEntries.length,
+    ),
+  );
   function surprise() {
     const pool = galleryEntries.filter(
       (entry) => entry.generation.id !== state.generation,
@@ -655,6 +683,15 @@ export default function App() {
               {text.about} <ArrowUpRight size={14} />
             </button>
             <button
+              className="search-trigger"
+              onClick={openSearch}
+              aria-label={t(language, "search.the.collection.ad0f4b")}
+              title={t(language, "search.the.collection.ad0f4b") + " (/)"}
+              aria-keyshortcuts="/"
+            >
+              <Search size={19} />
+            </button>
+            <button
               className="language-button"
               onClick={toggleLanguage}
               aria-label={text.language}
@@ -761,6 +798,12 @@ export default function App() {
                 expanded={collectionFiltersExpanded}
                 onExpandedChange={setCollectionFiltersExpanded}
                 inputRef={searchRef}
+                onReady={() => {
+                  if (pendingSearch.current) {
+                    pendingSearch.current = false;
+                    searchRef.current?.focus({ preventScroll: true });
+                  }
+                }}
                 families={orderedFamilies}
                 selection={state}
                 saved={saved}
@@ -1491,6 +1534,8 @@ export default function App() {
               </button>
             </div>
             <img
+              {...swipePhoto}
+              key={galleryEntries[photoIndex].generation.id}
               src={
                 import.meta.env.BASE_URL +
                 galleryEntries[photoIndex].generation.photo!.url

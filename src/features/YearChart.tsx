@@ -16,9 +16,10 @@ export function yearCounts(
     changes[to - first + 1]--;
   }
   let count = 0;
-  return changes
-    .slice(0, -1)
-    .map((delta, i) => ({ year: first + i, count: (count += delta) }));
+  return changes.slice(0, -1).map((delta, i) => {
+    count += delta;
+    return { year: first + i, count };
+  });
 }
 
 export function YearChart({

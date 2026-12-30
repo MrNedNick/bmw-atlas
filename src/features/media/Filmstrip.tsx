@@ -53,15 +53,28 @@ export function Filmstrip({
       "[aria-pressed=true],[aria-current=page]",
     );
     if (!button) return;
-    row.scrollTo({
-      left: button.offsetLeft + (button.offsetWidth - row.clientWidth) / 2,
-      behavior:
-        previous.current &&
+    function center(behavior: ScrollBehavior) {
+      row.scrollTo({
+        left: button!.offsetLeft + (button!.offsetWidth - row.clientWidth) / 2,
+        behavior,
+      });
+    }
+    center(
+      previous.current &&
         !matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? "smooth"
-          : "instant",
-    });
+        ? "smooth"
+        : "instant",
+    );
     previous.current = selected;
+    let width = row.clientWidth;
+    const observer = new ResizeObserver(() => {
+      if (width !== row.clientWidth) {
+        width = row.clientWidth;
+        center("instant");
+      }
+    });
+    observer.observe(row);
+    return () => observer.disconnect();
   }, [selected]);
   const Item = hrefFor ? "a" : "button";
   return (
