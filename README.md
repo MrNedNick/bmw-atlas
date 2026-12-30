@@ -4,7 +4,14 @@ An independent BMW encyclopedia covering generations, model-year updates, powert
 
 **[Open BMW Atlas](https://mrnednick.github.io/bmw-atlas/)**
 
-![BMW X5 G65 in BMW Atlas](public/images/editorial-bmw-x5-g65.webp)
+![BMW Atlas, Through the years](docs/through-the-years.jpg)
+
+## Explore
+
+- [Through the years](https://mrnednick.github.io/bmw-atlas/?spot=bmw-m1-e26) opens an eight-stop tour. Swipe the image, select a thumbnail or use the arrow keys on the strip. Each stop links to its full story.
+- [Browse by year](https://mrnednick.github.io/bmw-atlas/?view=models&order=year) groups versions by their first recorded year. The chart in Filters counts every version whose documented period includes the selected year. Overlapping generations can both appear. These counts describe the collection, not production volumes.
+- [Compare the E30 and G20](https://mrnednick.github.io/bmw-atlas/?view=models&model=bmw-3-series&generation=bmw-g20&against=bmw-e30). Change either photo, copy the URL to share the pair or switch to one photo for a closer look. Each picture shows an individual example. Camera angles, finishes and trim can differ.
+- Press `/` to search. Escape closes the viewer. The tour and photo transitions respect reduced motion.
 
 ## Coverage
 
@@ -32,7 +39,7 @@ Run checks with `npm run check`, `npm test`, `npm run data:validate`, and `npm r
 
 Catalog data ships with the application; browsing does not require external APIs. Theme, language, and garage preferences persist in the browser. Legacy links to unavailable models return to the catalog, and only existing BMW entries appear in saved items.
 
-The collection groups generation cards beneath a family history, with removable series, decade, body style and facelift filters. Filters are preserved in shareable URLs and collapse on small screens.
+The family view groups generation cards beneath a family history. Series, era or year, body style, assembly country, fuel and facelift filters stay in the URL. Active filters can be removed individually with the panel closed. Body styles and assembly countries describe the family. Fuel matches recorded powertrains only.
 
 Switching generations keeps a single model entry in browser history. Back returns to the previous catalog position, and model cards support opening in a new tab. The photo gallery includes an enlarged viewer with previous/next controls, arrow-key navigation and Escape to close. Image credits remain available in expandable captions.
 
