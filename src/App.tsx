@@ -80,6 +80,7 @@ const familyById = Object.fromEntries(
 ) as Record<string, ModelFamily>;
 interface PageState {
   spot?: string;
+  against?: string;
   view: "catalog" | "models" | "sources" | "photos" | "ateliers";
   phase: "" | "facelift";
   collection: string;
@@ -101,6 +102,7 @@ function readUrl(): PageState {
   const spot = q.get("spot");
   const comparison = q.get("compare") ?? "";
   return {
+    against: q.get("against") ?? undefined,
     spot: timeTour.find((entry) => entry.generation.id === spot)?.generation.id,
     view:
       v === "models" || v === "sources" || v === "photos" || v === "ateliers"
@@ -128,6 +130,7 @@ function urlFor(state: PageState) {
   if (state.phase) q.set("phase", state.phase);
   if (state.collection) q.set("collection", state.collection);
   if (state.family) q.set("model", state.family);
+  if (state.family && state.against) q.set("against", state.against);
   if (state.generation) q.set("generation", state.generation);
   if (state.comparison) q.set("compare", state.comparison);
   for (const [key, value] of Object.entries(state.filters)) {
@@ -394,6 +397,7 @@ export default function App() {
   }, [notice]);
   function navigate(patch: Partial<PageState>, replace = false) {
     const next = { ...state, ...patch };
+    if (next.family !== state.family) next.against = undefined;
     const currentHistory = historyState();
     if (replace) {
       history.replaceState(currentHistory, "", urlFor(next));
@@ -660,8 +664,13 @@ export default function App() {
               <FamilyDetail
                 family={family}
                 generation={generation}
-                onGeneration={(id) => navigate({ generation: id }, true)}
-                hrefForGeneration={(id) => urlFor({ ...state, generation: id })}
+                against={state.against}
+                onGeneration={(id, against) =>
+                  navigate({ generation: id, against }, true)
+                }
+                hrefForGeneration={(id) =>
+                  urlFor({ ...state, generation: id, against: undefined })
+                }
                 onBack={backToModels}
                 saved={saved.includes(family.id)}
                 onSave={() => saveFamily(family.id)}

@@ -1,7 +1,7 @@
 import { modelDossiers } from "../data/model-dossiers";
 import { t, catalogText, label } from "../i18n";
 import { useEffect, useState } from "react";
-import type { MouseEvent } from "react";
+
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -16,10 +16,10 @@ import { formatVolume, formatYears } from "../domain/catalog";
 import { heroPower, spotlights } from "../data/spotlights";
 import { sourceById } from "../data/sources";
 import { Button } from "../components/button/button";
-import { VehiclePhoto } from "./media/VehiclePhoto";
+import { ModelGallery } from "./media/ModelGallery";
 import { RatingsPanel } from "./ratings/RatingsPanel";
 import { RevisionTimeline } from "./timeline/RevisionTimeline";
-import { faceliftCount } from "../domain/revisions";
+
 import { productionRuns } from "../domain/production/catalog";
 import { runsForGeneration } from "../domain/production";
 import { ProductionPanel } from "./production/ProductionPanel";
@@ -37,6 +37,7 @@ export function FamilyDetail({
   family,
   generation,
   onGeneration,
+  against,
   hrefForGeneration,
   onBack,
   saved,
@@ -47,7 +48,8 @@ export function FamilyDetail({
 }: {
   family: ModelFamily;
   generation: Generation;
-  onGeneration: (id: string) => void;
+  against?: string;
+  onGeneration: (id: string, against?: string) => void;
   hrefForGeneration: (id: string) => string;
   onBack: () => void;
   saved: boolean;
@@ -66,17 +68,12 @@ export function FamilyDetail({
     removeGarage: t(language, "garage.remove"),
     addGarage: t(language, "add.to.garage.ccc6e8"),
     sourcesOnScreen: t(language, "sources.on.this.screen.73bb0f"),
-    generations: t(language, "generations.79283b"),
-    generationSelection: t(language, "generation.selection.76670c"),
-    selectGeneration: t(language, "choose.generation.4f6322"),
-    selectedGeneration: t(language, "selected.generation.bc3152"),
     modelSections: t(language, "model.sections.9b4a2d"),
     overview: t(language, "story.updates.43dfbb"),
     engines: t(language, "engines.34bf31"),
     production: t(language, "production.9e194f"),
     ratings: t(language, "ratings.6653fc"),
     sources: t(language, "sources.bbc701"),
-    knownUpdate: t(language, "updated.48352f"),
     changed: t(language, "what.changed.2179d4"),
     generationCharacter: t(language, "generation.character.b6ec07"),
     rememberedFor: t(language, "why.this.generation.matters.50b101"),
@@ -298,93 +295,16 @@ export function FamilyDetail({
             )}
           </div>
         </div>
-        <div className="detail-media-column">
-          <div className="detail-visual blue">
-            <VehiclePhoto
-              photo={generation.photo}
-              priority
-              language={language}
-              planned={dossier?.subject}
-            />
-            {!generation.photo && dossier && (
-              <details className="planned-photo-brief">
-                <summary>{t(language, "photo.brief")}</summary>
-                <p>{t(language, dossier.photoBrief)}</p>
-                <p>{t(language, "photo.angle")}</p>
-              </details>
-            )}
-          </div>
-          {family.generations.length > 1 && (
-            <section
-              className="generation-picker"
-              aria-label={copy.generationSelection}
-            >
-              <div className="generation-picker-heading">
-                <span className="eyebrow">
-                  {t(language, "choose.a.version.b64d2c")}
-                </span>
-                <span>
-                  {family.generations.findIndex(
-                    (item) => item.id === generation.id,
-                  ) + 1}{" "}
-                  {t(language, "of.777fa2")} {family.generations.length} ·{" "}
-                  {generation.code}
-                </span>
-              </div>
-              <select
-                className="generation-select-mobile"
-                aria-label={copy.selectGeneration}
-                value={generation.id}
-                onChange={(event) => onGeneration(event.target.value)}
-              >
-                {family.generations.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {item.code} · {formatYears(item, language)}
-                  </option>
-                ))}
-              </select>
-              <div className="timeline" aria-label={copy.generations}>
-                {family.generations.map((item) => (
-                  <a
-                    key={item.id}
-                    href={hrefForGeneration(item.id)}
-                    onClick={(event: MouseEvent<HTMLAnchorElement>) => {
-                      if (
-                        event.button !== 0 ||
-                        event.metaKey ||
-                        event.ctrlKey ||
-                        event.shiftKey ||
-                        event.altKey
-                      )
-                        return;
-                      event.preventDefault();
-                      onGeneration(item.id);
-                    }}
-                    aria-current={
-                      item.id === generation.id ? "page" : undefined
-                    }
-                    className={
-                      "generation " +
-                      (item.id === generation.id ? "selected" : "")
-                    }
-                  >
-                    <span className="generation-node" />
-                    <small>
-                      {item.code.includes("LCI")
-                        ? t(language, "facelift.92f717")
-                        : item.label}
-                    </small>
-                    <strong>{item.code}</strong>
-                    <span>{formatYears(item, language)}</span>
-                    {faceliftCount(item.revisions) > 0 && (
-                      <i>{copy.knownUpdate}</i>
-                    )}
-                  </a>
-                ))}
-              </div>
-            </section>
-          )}
-        </div>
+        <ModelGallery
+          {...{
+            family,
+            generation,
+            language,
+            onGeneration,
+            against,
+            hrefForGeneration,
+          }}
+        />
       </section>
       <div className="generation-title">
         <div>

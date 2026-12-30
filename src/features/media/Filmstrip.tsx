@@ -36,8 +36,10 @@ export function Filmstrip({
   title,
   caption,
   onSelect,
+  hrefFor,
 }: {
   items: Generation[];
+  hrefFor?: (id: string) => string;
   selected: string;
   title: string;
   caption: (item: Generation) => ReactNode;
@@ -47,7 +49,9 @@ export function Filmstrip({
   const previous = useRef<string | null>(null);
   useLayoutEffect(() => {
     const row = strip.current!;
-    const button = row.querySelector<HTMLElement>("[aria-pressed=true]");
+    const button = row.querySelector<HTMLElement>(
+      "[aria-pressed=true],[aria-current=page]",
+    );
     if (!button) return;
     row.scrollTo({
       left: button.offsetLeft + (button.offsetWidth - row.clientWidth) / 2,
@@ -59,13 +63,28 @@ export function Filmstrip({
     });
     previous.current = selected;
   }, [selected]);
+  const Item = hrefFor ? "a" : "button";
   return (
     <div ref={strip} className="filmstrip" role="group" aria-label={title}>
       {items.map((item, index) => (
-        <button
+        <Item
           key={item.id}
-          aria-pressed={selected === item.id}
-          onClick={() => onSelect(item.id)}
+          href={hrefFor?.(item.id)}
+          aria-current={hrefFor && selected === item.id ? "page" : undefined}
+          aria-pressed={hrefFor ? undefined : selected === item.id}
+          onClick={(event) => {
+            if (
+              hrefFor &&
+              (event.button ||
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey)
+            )
+              return;
+            event.preventDefault();
+            onSelect(item.id);
+          }}
           onKeyDown={(event) => {
             const direction =
               event.key === "ArrowLeft"
@@ -77,7 +96,7 @@ export function Filmstrip({
             event.preventDefault();
             event.stopPropagation();
             const next = (index + direction + items.length) % items.length;
-            (strip.current!.children[next] as HTMLButtonElement).focus({
+            (strip.current!.children[next] as HTMLElement).focus({
               preventScroll: true,
             });
             onSelect(items[next].id);
@@ -87,7 +106,7 @@ export function Filmstrip({
             <VehicleImage photo={item.photo} thumbnail alt="" loading="lazy" />
           )}
           <span>{caption(item)}</span>
-        </button>
+        </Item>
       ))}
     </div>
   );

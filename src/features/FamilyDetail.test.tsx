@@ -122,3 +122,27 @@ it("keeps driving specifications together and production facts below the hero", 
   expect(html).toContain("30,621");
   expect(html).toContain("Rosslyn");
 });
+it("links the entire family filmstrip and only offers pairs when two photos exist", () => {
+  for (const id of ["bmw-3-series", "bmw-m1", "bmw-x7"]) {
+    const family = families.find((item) => item.id === id)!;
+    const html = renderToStaticMarkup(
+      <FamilyDetail
+        family={family}
+        generation={family.generations[0]}
+        language="en"
+        saved={false}
+        onSave={() => {}}
+        onBack={() => {}}
+        onGeneration={() => {}}
+        hrefForGeneration={(id) => "?generation=" + id}
+      />,
+    );
+    expect(html).toContain('class="photo-open"');
+    expect(html.includes('class="compare-open"')).toBe(
+      family.generations.length > 1,
+    );
+    if (family.generations.length > 1)
+      for (const item of family.generations)
+        expect(html).toContain('href="?generation=' + item.id + '"');
+  }
+});

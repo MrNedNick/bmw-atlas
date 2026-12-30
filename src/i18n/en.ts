@@ -1,5 +1,10 @@
 import type { ru } from "./ru";
 export const en: Record<keyof typeof ru, string> = {
+  "viewer.compare": "Compare",
+  "viewer.single": "Single view",
+  "viewer.zoom": "Zoom to 200%",
+  "viewer.fit": "Fit to screen",
+  "viewer.reference": "Reference photo",
   "tour.title": "Through the years",
   "tour.prev": "Previous exhibit",
   "tour.next": "Next exhibit",

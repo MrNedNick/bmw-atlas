@@ -1197,40 +1197,6 @@ select,
   min-width: 0;
   max-width: 100%;
 }
-.generation-picker {
-  margin-top: 12px;
-  padding: 14px 14px 0;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface);
-}
-.generation-picker-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-.generation-picker-heading .eyebrow {
-  margin: 0;
-  color: var(--soft);
-}
-.generation-picker-heading > span:last-child {
-  color: var(--muted);
-  font-size: 14px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.generation-picker .timeline {
-  margin-top: 7px;
-  padding-bottom: 9px;
-}
-.generation-picker .generation {
-  padding-top: 25px;
-}
-.generation-select-mobile {
-  display: none;
-}
 .visual-word {
   position: absolute;
   top: 12px;
@@ -1319,82 +1285,6 @@ select,
 }
 .generation-section .section-heading > span {
   font-size: 14px;
-}
-.timeline {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
-  overflow: hidden;
-  padding: 5px 2px 9px;
-}
-.generation {
-  min-width: 0;
-  position: relative;
-  padding: 29px 10px 9px;
-  border-bottom: 2px solid transparent;
-  border-radius: 4px;
-  text-align: left;
-  color: var(--muted);
-  text-decoration: none;
-}
-.generation:before {
-  position: absolute;
-  content: "";
-  height: 1px;
-  top: 14px;
-  left: 0;
-  right: 0;
-  background: var(--line);
-}
-.generation-node {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  border: 1px solid var(--soft);
-  background: var(--bg);
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 1;
-}
-.generation small {
-  display: block;
-  font-size: 14px;
-  margin-bottom: 2px;
-}
-.generation strong {
-  display: block;
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--ink);
-  max-width: 125px;
-  overflow-wrap: anywhere;
-}
-.generation > span:not(.generation-node) {
-  display: block;
-  font-size: 14px;
-  color: var(--soft);
-  margin-top: 5px;
-}
-.generation i {
-  font-style: normal;
-  font-size: 14px;
-  display: block;
-  color: var(--green);
-  margin-top: 6px;
-}
-.generation:hover {
-  background: var(--surface);
-}
-.generation.selected {
-  background: var(--surface);
-  border-bottom-color: var(--lime);
-}
-.generation.selected .generation-node {
-  background: var(--lime);
-  border-color: var(--lime);
-}
-.generation.selected strong {
-  color: var(--lime);
 }
 .generation-title {
   display: flex;
@@ -2075,21 +1965,6 @@ td > span {
   .detail-visual {
     height: 220px;
   }
-  .generation-picker {
-    margin-top: 10px;
-    padding: 12px;
-  }
-  .generation-picker-heading {
-    margin-bottom: 10px;
-  }
-  .generation-picker .timeline {
-    display: none;
-  }
-  .generation-select-mobile {
-    display: block;
-    width: 100%;
-    min-height: 44px;
-  }
   .visual-word {
     font-size: 80px;
   }
@@ -2275,7 +2150,7 @@ td > span {
 .detail-visual {
   height: auto;
   padding: 0 !important;
-  min-height: 320px;
+  min-height: 0;
   background: var(--raised) !important;
   overflow: hidden;
 }
@@ -2447,10 +2322,6 @@ td > span {
 .photo-credits > span {
   display: block;
   margin-top: 8px;
-}
-.generation-picker select {
-  min-height: 48px;
-  font-size: 16px;
 }
 .header-inner {
   min-height: 82px;
@@ -3220,13 +3091,6 @@ td > span {
   position: sticky;
   top: 105px;
 }
-.generation-picker-heading > .eyebrow {
-  text-transform: none;
-  letter-spacing: 0;
-  font-size: 18px;
-  color: var(--ink);
-  margin: 0;
-}
 .detail .generation-title {
   margin-top: 32px;
   border-top: 1px solid var(--line);
@@ -3311,28 +3175,6 @@ td > span {
     margin-top: 7px;
   }
 }
-.generation-picker .timeline {
-  gap: 8px;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  padding-top: 14px;
-}
-.generation-picker .generation {
-  padding: 12px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-}
-.generation-picker .generation.selected {
-  border-color: var(--lime);
-  box-shadow: inset 0 0 0 1px var(--lime);
-}
-.generation-picker .generation:before,
-.generation-picker .generation-node {
-  display: none;
-}
-.generation-picker .generation:hover {
-  border-color: var(--lime);
-}
-
 /* Collection chapters */
 .archive-heading {
   display: grid;

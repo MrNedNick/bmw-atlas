@@ -1,4 +1,9 @@
 export const ru = {
+  "viewer.compare": "Сравнить",
+  "viewer.single": "Одно фото",
+  "viewer.zoom": "Увеличить вдвое",
+  "viewer.fit": "Вписать в экран",
+  "viewer.reference": "Первое фото для сравнения",
   "tour.title": "Сквозь годы",
   "tour.prev": "Предыдущий экспонат",
   "tour.next": "Следующий экспонат",
