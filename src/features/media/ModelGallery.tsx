@@ -158,6 +158,7 @@ export function ModelGallery({
       {items.length > 1 && (
         <section aria-label={selection} className="model-picker">
           <div className="model-tools">
+            {picker(generation, items, select, (item) => choose(item.id))}
             <span aria-live="polite">
               {index + 1} {t(language, "of.777fa2")} {items.length}
             </span>
@@ -177,7 +178,6 @@ export function ModelGallery({
             onSelect={choose}
             hrefFor={hrefForGeneration}
           />
-          {picker(generation, items, select, (item) => choose(item.id))}
         </section>
       )}
       <dialog

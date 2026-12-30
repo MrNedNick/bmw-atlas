@@ -1,5 +1,12 @@
 import type { ru } from "./ru";
 export const en: Record<keyof typeof ru, string> = {
+  "detail.overview": "Overview",
+  "detail.motors": "Engines",
+  "detail.plants": "Plants",
+  "detail.rating": "Ratings",
+  "detail.links": "Sources",
+  "detail.best": "quickest time",
+  "term.максимум поколения": "generation peak",
   "m3.timers": "Stopwatches",
   "m3.run": "Start",
   "m3.reset": "Reset",

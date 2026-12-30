@@ -767,11 +767,11 @@ export default function App() {
                 onBack={backToModels}
                 saved={saved.includes(family.id)}
                 onSave={() => saveFamily(family.id)}
+                storyLink={family.id === "bmw-m3" ? m3Link : null}
                 comparisonHref={comparisonHref}
                 garageHref={garageHref}
                 language={language}
               />
-              {family.id === "bmw-m3" && m3Link}
               <section
                 className="next-exhibits"
                 aria-labelledby="next-exhibits-title"

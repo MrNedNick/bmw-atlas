@@ -146,3 +146,35 @@ it("links the entire family filmstrip and only offers pairs when two photos exis
         expect(html).toContain('href="?generation=' + item.id + '"');
   }
 });
+
+it("puts the section controls first and shows the M3 generation records together", () => {
+  const family = families.find((f) => f.id === "bmw-m3")!;
+  for (const language of ["en", "ru"] as const) {
+    const html = renderToStaticMarkup(
+      <FamilyDetail
+        language={language}
+        family={family}
+        generation={family.generations.at(-1)!}
+        saved={false}
+        onSave={() => {}}
+        onGeneration={() => {}}
+        onBack={() => {}}
+        storyLink={<a href="?view=m3">M3</a>}
+        hrefForGeneration={(id) => "?generation=" + id}
+      />,
+    );
+    expect(html.indexOf("detail-tabs")).toBeLessThan(
+      html.indexOf("detail-hero"),
+    );
+    const hero = html
+      .split('class="detail-hero"')[1]
+      .split('class="overview-grid"')[0];
+    expect(hero).toContain('href="?view=m3"');
+    expect(hero).toContain("550");
+    expect(hero).toContain("650");
+    expect(hero).toContain(language === "ru" ? "3,4" : "3.4");
+    expect(hero).toContain(
+      language === "ru" ? "максимум поколения" : "generation peak",
+    );
+  }
+});

@@ -1,6 +1,8 @@
+import "./model-overview.css";
+import { editions } from "../data/m3-editions";
 import { modelDossiers } from "../data/model-dossiers";
 import { t, catalogText, label } from "../i18n";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import {
   ArrowLeft,
@@ -42,6 +44,7 @@ export function FamilyDetail({
   onBack,
   saved,
   onSave,
+  storyLink,
   comparisonHref,
   garageHref,
   language = "ru",
@@ -54,6 +57,7 @@ export function FamilyDetail({
   onBack: () => void;
   saved: boolean;
   onSave: () => void;
+  storyLink?: ReactNode;
   comparisonHref?: string;
   garageHref?: string;
   language?: Language;
@@ -62,14 +66,19 @@ export function FamilyDetail({
   const spotlight = spotlights[generation.id];
   const dossier = modelDossiers[generation.id];
   const power = heroPower(generation);
+  const edition = editions.find(
+    (item) => "bmw-m3-" + item.key === generation.id,
+  );
+  const time =
+    spotlight?.zeroTo100 ?? (edition ? edition.sprint[0] / 10 : null);
   const copy = {
     back: t(language, "navigation.back"),
-    history: t(language, "model.history.53b783"),
+
     removeGarage: t(language, "garage.remove"),
     addGarage: t(language, "add.to.garage.ccc6e8"),
     sourcesOnScreen: t(language, "sources.on.this.screen.73bb0f"),
     modelSections: t(language, "model.sections.9b4a2d"),
-    overview: t(language, "story.updates.43dfbb"),
+
     engines: t(language, "engines.34bf31"),
     production: t(language, "production.9e194f"),
     ratings: t(language, "ratings.6653fc"),
@@ -141,12 +150,19 @@ export function FamilyDetail({
     setTab("overview");
   }, [generation.id]);
   const tabs = [
-    ["overview", copy.overview],
+    ["overview", t(language, "detail.overview")],
     ["engines", copy.engines],
     ["production", copy.production],
     ["ratings", copy.ratings],
     ["sources", copy.sources],
   ] as const;
+  const compactTabs = {
+    overview: "detail.overview",
+    engines: "detail.motors",
+    production: "detail.plants",
+    ratings: "detail.rating",
+    sources: "detail.links",
+  } as const;
   const heroEngine = spotlight
     ? generation.powertrains.find(
         (engine) => engine.name === spotlight.variant.split(" · ")[0],
@@ -193,155 +209,174 @@ export function FamilyDetail({
   ];
   return (
     <div className="detail page-enter">
-      <button className="back-link" onClick={onBack}>
-        <ArrowLeft size={16} /> {copy.back}
-      </button>
-      <section className="detail-hero">
-        <div className="detail-introduction">
-          <div className="eyebrow">
-            {copy.history} <span className="dot" />{" "}
-            {family.vehicleKind === "Мотоцикл"
-              ? "BMW MOTORRAD"
-              : family.brand.toUpperCase()}
+      <div className="model-toolbar">
+        <button aria-label={copy.back} className="back-link" onClick={onBack}>
+          <ArrowLeft size={17} /> <span>{copy.back}</span>
+        </button>
+        <div
+          className="detail-tabs"
+          role="navigation"
+          aria-label={copy.modelSections}
+        >
+          {tabs.map(([id, label]) => (
+            <button
+              key={id}
+              aria-current={tab === id ? "page" : undefined}
+              onClick={() => setTab(id)}
+              className={tab === id ? "active" : ""}
+            >
+              <span className="tab-long">{label}</span>
+              <span className="tab-short">{t(language, compactTabs[id])}</span>
+              {id === "engines" && (
+                <span className="tab-count">
+                  {generation.powertrains.length || "—"}
+                </span>
+              )}
+            </button>
+          ))}
+        </div>
+      </div>
+      {tab === "overview" && (
+        <section className="detail-hero">
+          <div className="detail-introduction">
+            <div className="model-identity">
+              <h1>
+                {family.brand} <em>{family.name}</em>
+              </h1>
+              <p className="detail-edition">
+                {generation.code} <span>·</span>{" "}
+                <span className="model-years">
+                  {formatYears(generation, language)}
+                </span>
+              </p>
+            </div>
+            <p className="detail-lead">
+              {spotlight
+                ? t(language, spotlight.intro)
+                : catalogText(
+                    language,
+                    `generation.${generation.id}.description`,
+                  )}
+            </p>
+            <dl className="hero-specifications">
+              {power && (
+                <div>
+                  <dt>{t(language, "power.dd6960")}</dt>
+                  <dd>
+                    {isEnglish
+                      ? power.value
+                      : power.value.replace(/ (PS|hp)$/, " л. с.")}
+                  </dd>
+                </div>
+              )}
+              {heroEngine?.torque != null && (
+                <div>
+                  <dt>{copy.torque}</dt>
+                  <dd>
+                    {heroEngine.torque.toLocaleString(language)}{" "}
+                    {t(language, "atelier.cars.nm")}
+                  </dd>
+                </div>
+              )}
+              {time != null && (
+                <div>
+                  <dt>0–100 {t(language, "km.h.7853a0")}</dt>
+                  <dd>
+                    {time.toLocaleString(language)} {t(language, "s.b3acf9")}
+                  </dd>
+                </div>
+              )}
+              {!power && generation.assembly.length > 0 && (
+                <div className="summary-assembly">
+                  <dt>{copy.assembly}</dt>
+                  <dd>
+                    {generation.assembly
+                      .map((value) => label(language, value))
+                      .join(" · ")}
+                  </dd>
+                </div>
+              )}
+              {!power && generation.revisions.length > 0 && (
+                <div>
+                  <dt>{t(language, "update.years.2e623e")}</dt>
+                  <dd>
+                    {[...new Set(generation.revisions.map((r) => r.year))].join(
+                      " · ",
+                    )}
+                  </dd>
+                </div>
+              )}
+            </dl>
+            {power && (
+              <p className="model-variant">
+                {label(language, power.variant)}
+                {edition && " · " + t(language, "detail.best")}
+                {heroEngine &&
+                  !edition &&
+                  " · " + label(language, heroEngine.fuel)}
+                {heroEngine?.drive &&
+                  !edition &&
+                  " · " + label(language, heroEngine.drive)}
+              </p>
+            )}
+            <div className="hero-actions">
+              <Button
+                variant={saved ? "outline" : "primary"}
+                className={saved ? "outline-action" : "primary-action"}
+                startIcon={saved ? <Check size={16} /> : <Bookmark size={16} />}
+                onClick={onSave}
+              >
+                {saved ? copy.removeGarage : copy.addGarage}
+              </Button>
+              {storyLink}
+              {saved && garageHref && (
+                <a className="text-action" href={garageHref}>
+                  {t(language, "garage.open")}
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              )}
+              {comparisonHref && (
+                <a className="text-action" href={comparisonHref}>
+                  {t(language, "facelift.compareLink")}
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              )}
+            </div>
           </div>
+          <ModelGallery
+            {...{
+              family,
+              generation,
+              language,
+              onGeneration,
+              against,
+              hrefForGeneration,
+            }}
+          />
+        </section>
+      )}
+      {tab !== "overview" && (
+        <div className="model-context">
           <h1>
             {family.brand} <em>{family.name}</em>
           </h1>
-          <p className="detail-edition">
-            {generation.code} <span>·</span> {formatYears(generation, language)}
-          </p>
-          <p className="detail-lead">
-            {spotlight
-              ? t(language, spotlight.intro)
-              : catalogText(
-                  language,
-                  `generation.${generation.id}.description`,
-                )}
-          </p>
-          <dl className="hero-specifications">
-            {power && (
-              <div>
-                <dt>{t(language, "power.dd6960")}</dt>
-                <dd>
-                  {isEnglish
-                    ? power.value
-                    : power.value.replace(" PS", " л. с.")}
-                </dd>
-                <small>{power.variant}</small>
-              </div>
-            )}
-            {heroEngine?.torque != null && (
-              <div>
-                <dt>{copy.torque}</dt>
-                <dd>
-                  {heroEngine.torque.toLocaleString(language)}{" "}
-                  {t(language, "atelier.cars.nm")}
-                </dd>
-                <small>{heroEngine.name}</small>
-              </div>
-            )}
-            {spotlight && (
-              <div>
-                <dt>0–100 {t(language, "km.h.7853a0")}</dt>
-                <dd>
-                  {spotlight.zeroTo100.toLocaleString(language)}{" "}
-                  {t(language, "s.b3acf9")}
-                </dd>
-                <small>{spotlight.variant}</small>
-              </div>
-            )}
-            {spotlight?.price && (
-              <div className="hero-price">
-                <dt>
-                  {t(language, "launch.price.454eeb")} · {spotlight.price.year}
-                </dt>
-                <dd>
-                  {new Intl.NumberFormat("en-US", {
-                    style: "currency",
-                    currency: spotlight.price.currency,
-                    maximumFractionDigits: 0,
-                  }).format(spotlight.price.amount)}
-                </dd>
-                <small>{t(language, spotlight.price.note)}</small>
-              </div>
-            )}
-          </dl>
-          {spotlight && (
-            <p className="hero-observation">
-              <span>{t(language, "look.closer.2c52a6")}</span>
-              {t(language, spotlight.detail)}
-            </p>
-          )}
-          <div className="hero-actions">
-            <Button
-              variant={saved ? "outline" : "primary"}
-              className={saved ? "outline-action" : "primary-action"}
-              startIcon={saved ? <Check size={16} /> : <Bookmark size={16} />}
-              onClick={onSave}
-            >
-              {saved ? copy.removeGarage : copy.addGarage}
-            </Button>
-            {saved && garageHref && (
-              <a className="text-action" href={garageHref}>
-                {t(language, "garage.open")}
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-            )}
-            {comparisonHref && (
-              <a className="text-action" href={comparisonHref}>
-                {t(language, "facelift.compareLink")}
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-            )}
-          </div>
-        </div>
-        <ModelGallery
-          {...{
-            family,
-            generation,
-            language,
-            onGeneration,
-            against,
-            hrefForGeneration,
-          }}
-        />
-      </section>
-      <div className="generation-title">
-        <div>
-          <span className="eyebrow">
-            {t(language, "explore.the.exhibit.95f347")}
-          </span>
-          <h2>{t(language, "the.story.and.the.details.4e9268")}</h2>
           <p>
-            {family.name} · {generation.code} ·{" "}
-            {formatYears(generation, language)}
+            {generation.code} · {formatYears(generation, language)}
           </p>
         </div>
-      </div>
-      <div
-        className="detail-tabs"
-        role="navigation"
-        aria-label={copy.modelSections}
-      >
-        {tabs.map(([id, label]) => (
-          <button
-            key={id}
-            aria-current={tab === id ? "page" : undefined}
-            onClick={() => setTab(id)}
-            className={tab === id ? "active" : ""}
-          >
-            {label}
-            {id === "engines" && (
-              <span>{generation.powertrains.length || "—"}</span>
-            )}
-          </button>
-        ))}
-      </div>
+      )}
       {tab === "overview" && (
         <>
           <div className="overview-grid">
             <article className="panel story-panel">
               <h3>{t(language, "what.makes.it.distinctive.bcebdc")}</h3>
+              {spotlight && (
+                <p className="hero-observation">
+                  <span>{t(language, "look.closer.2c52a6")}</span>
+                  {t(language, spotlight.detail)}
+                </p>
+              )}
+
               <p>
                 {catalogText(
                   language,
@@ -379,6 +414,22 @@ export function FamilyDetail({
                 {t(language, "at.a.glance.6cf437")}
               </span>
               <dl>
+                {spotlight?.price && (
+                  <div className="hero-price">
+                    <dt>
+                      {t(language, "launch.price.454eeb")} ·{" "}
+                      {spotlight.price.year}
+                    </dt>
+                    <dd>
+                      {new Intl.NumberFormat("en-US", {
+                        style: "currency",
+                        currency: spotlight.price.currency,
+                        maximumFractionDigits: 0,
+                      }).format(spotlight.price.amount)}
+                    </dd>
+                    <small>{t(language, spotlight.price.note)}</small>
+                  </div>
+                )}
                 <div>
                   <dt>{t(language, "years.0b9249")}</dt>
                   <dd>{formatYears(generation, language)}</dd>
@@ -410,7 +461,13 @@ export function FamilyDetail({
                   </div>
                 )}
               </dl>
-              <button className="text-action" onClick={() => setTab("sources")}>
+              <button
+                className="text-action"
+                onClick={() => {
+                  setTab("sources");
+                  window.scrollTo({ top: 0, behavior: "instant" });
+                }}
+              >
                 {copy.viewSources} <ArrowUpRight size={16} />
               </button>
             </aside>
@@ -491,7 +548,7 @@ export function FamilyDetail({
                   {engines.map((p) => (
                     <tr key={p.id}>
                       <td>
-                        <strong>{p.name}</strong>
+                        <strong>{label(language, p.name)}</strong>
                         <small>{label(language, p.fuel)}</small>
                       </td>
                       <td>

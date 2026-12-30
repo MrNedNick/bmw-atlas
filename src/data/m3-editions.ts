@@ -1,0 +1,58 @@
+// BMW M overview, 31 March 2026. Times are tenths of a second, quickest first.
+// Focal points are percentages of each uncropped editorial frame.
+export const editions = [
+  {
+    key: "e30",
+    layout: "i4",
+    power: 195,
+    torque: 230,
+    sprint: [65, 73],
+    lights: [55, 50],
+    grille: [39, 50],
+  },
+  {
+    key: "e36",
+    layout: "i6",
+    power: 286,
+    torque: 320,
+    sprint: [55, 60],
+    lights: [46, 51],
+    grille: [30, 52],
+  },
+  {
+    key: "e46",
+    layout: "i6",
+    power: 343,
+    torque: 365,
+    sprint: [49, 55],
+    lights: [68, 48],
+    grille: [50, 48],
+  },
+  {
+    key: "e90",
+    layout: "v8",
+    power: 420,
+    torque: 400,
+    sprint: [44, 53],
+    lights: [50, 54],
+    grille: [34, 55],
+  },
+  {
+    key: "f80",
+    layout: "turbo",
+    power: 431,
+    torque: 550,
+    sprint: [39, 43],
+    lights: [52, 54],
+    grille: [37, 56],
+  },
+  {
+    key: "g80",
+    layout: "turbo",
+    power: 480,
+    torque: 550,
+    sprint: [34, 42],
+    lights: [45, 53],
+    grille: [29, 59],
+  },
+] as const;

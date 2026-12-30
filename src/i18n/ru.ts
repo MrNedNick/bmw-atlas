@@ -1,4 +1,11 @@
 export const ru = {
+  "detail.overview": "Обзор",
+  "detail.motors": "Моторы",
+  "detail.plants": "Выпуск",
+  "detail.rating": "Оценки",
+  "detail.links": "Данные",
+  "detail.best": "лучшее время",
+  "term.максимум поколения": "максимум поколения",
   "m3.timers": "Секундомеры",
   "m3.run": "Старт",
   "m3.reset": "Сбросить",
