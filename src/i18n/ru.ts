@@ -1,4 +1,10 @@
 export const ru = {
+  "chronology.family": "По семействам",
+  "chronology.year": "По годам",
+  "chronology.jump": "Перейти к десятилетию",
+  "chronology.scope":
+    "Поколения и обновления по году начала каждого периода в атласе.",
+  "navigation.back": "Назад",
   "term.Индия": "Индия",
   "term.Таиланд": "Таиланд",
   "term.Бразилия": "Бразилия",

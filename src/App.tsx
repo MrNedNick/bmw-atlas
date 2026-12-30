@@ -80,6 +80,7 @@ const familyById = Object.fromEntries(
 ) as Record<string, ModelFamily>;
 interface PageState {
   spot?: string;
+  chronological?: boolean;
   against?: string;
   view: "catalog" | "models" | "sources" | "photos" | "ateliers";
   phase: "" | "facelift";
@@ -102,6 +103,7 @@ function readUrl(): PageState {
   const spot = q.get("spot");
   const comparison = q.get("compare") ?? "";
   return {
+    chronological: q.get("order") === "year",
     against: q.get("against") ?? undefined,
     spot: timeTour.find((entry) => entry.generation.id === spot)?.generation.id,
     view:
@@ -126,6 +128,7 @@ function urlFor(state: PageState) {
   if (state.spot && state.view === "catalog" && !state.filters.savedOnly)
     q.set("spot", state.spot);
   if (state.view !== "catalog") q.set("view", state.view);
+  if (state.view === "models" && state.chronological) q.set("order", "year");
   if (state.decade) q.set("decade", state.decade);
   if (state.phase) q.set("phase", state.phase);
   if (state.collection) q.set("collection", state.collection);
@@ -443,12 +446,23 @@ export default function App() {
     if (historyState().atlasModelReturn) {
       history.back();
     } else {
-      navigate({ view: "models", family: "", generation: "", phase: "" }, true);
+      navigate(
+        {
+          view: "models",
+          family: "",
+          generation: "",
+          comparison: "",
+          against: undefined,
+        },
+        true,
+      );
     }
   }
   function go(view: PageState["view"]) {
     navigate({
       view,
+      chronological: false,
+      comparison: "",
       collection: "",
       decade: "",
       phase: "",
@@ -590,7 +604,11 @@ export default function App() {
           <nav aria-label={t(language, "main.navigation.e7a083")}>
             <button
               className={state.view === "models" ? "active" : ""}
-              onClick={() => (family ? backToModels() : go("models"))}
+              onClick={() =>
+                family && state.view === "models"
+                  ? backToModels()
+                  : go("models")
+              }
             >
               {text.models}
             </button>
@@ -1074,6 +1092,10 @@ export default function App() {
                   language={language}
                   collectionHref={urlFor({
                     ...state,
+                    chronological: false,
+                    comparison: "",
+                    decade: "",
+                    phase: "",
                     view: "models",
                     collection: "",
                     filters: { ...EMPTY_FILTERS },

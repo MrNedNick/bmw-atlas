@@ -63,7 +63,7 @@ export function FamilyDetail({
   const dossier = modelDossiers[generation.id];
   const power = heroPower(generation);
   const copy = {
-    back: t(language, "all.models.a1334b"),
+    back: t(language, "navigation.back"),
     history: t(language, "model.history.53b783"),
     removeGarage: t(language, "garage.remove"),
     addGarage: t(language, "add.to.garage.ccc6e8"),

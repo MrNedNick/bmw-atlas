@@ -1,3 +1,4 @@
+import "./model-gallery.css";
 import { useRef, useState, useEffect } from "react";
 import {
   ArrowLeft,

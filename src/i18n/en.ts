@@ -1,5 +1,11 @@
 import type { ru } from "./ru";
 export const en: Record<keyof typeof ru, string> = {
+  "chronology.family": "By family",
+  "chronology.year": "By year",
+  "chronology.jump": "Jump to decade",
+  "chronology.scope":
+    "Generations and updates grouped by the first year of each period in the atlas.",
+  "navigation.back": "Back",
   "term.Индия": "India",
   "term.Таиланд": "Thailand",
   "term.Бразилия": "Brazil",

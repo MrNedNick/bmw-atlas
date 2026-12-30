@@ -161,3 +161,32 @@ it("can remove a country, year, fuel and body filter with the panel collapsed", 
   expect(html).toContain("Fuel · Petrol");
   expect(html).toContain("Body style · Saloon");
 });
+
+it("places every matching version once in its opening decade and links its exact generation", () => {
+  const selected = { ...selection, chronological: true, collection: "m" };
+  const entries = collectionSelection(families, selected, []);
+  const html = renderToStaticMarkup(
+    <CollectionCatalog
+      expanded={false}
+      onExpandedChange={() => {}}
+      families={families}
+      selection={selected}
+      saved={[]}
+      language="en"
+      onChange={() => {}}
+      onSave={() => {}}
+      onOpen={() => {}}
+      hrefFor={(f, g) => "?generation=" + g.id}
+    />,
+  );
+  const times = [...html.matchAll(/<time>(\d+)<\/time>/g)].map((match) =>
+    Number(match[1]),
+  );
+  expect(times).toEqual(
+    entries
+      .flatMap((e) => e.generations.map((g) => g.start))
+      .sort((a, b) => a - b),
+  );
+  expect(html).toContain('href="?generation=bmw-m1-e26"');
+  expect(html).not.toContain('href="?generation=bmw-e30"');
+});

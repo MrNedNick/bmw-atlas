@@ -1,3 +1,5 @@
+import "./collection.css";
+import { Chronology } from "./Chronology";
 import { YearChart } from "./YearChart";
 import { modelDossiers } from "../data/model-dossiers";
 import {
@@ -22,6 +24,7 @@ import {
 import { VehiclePhoto } from "./media/VehiclePhoto";
 
 export interface CollectionSelection {
+  chronological?: boolean;
   collection: string;
   decade: string;
   phase: "" | "facelift";
@@ -459,6 +462,7 @@ export function CollectionCatalog({
       {outside && (
         <button
           className="back-to-filter"
+          aria-label={t(language, "chart.back")}
           onClick={() => {
             filtersRef.current?.scrollIntoView({
               block: "start",
@@ -468,180 +472,200 @@ export function CollectionCatalog({
           }}
         >
           <ArrowUp size={18} />
-          {t(language, "chart.back")}
+          <span>{t(language, "chart.back")}</span>
         </button>
       )}
-      <span className="archive-count" role="status">
-        {t(language, "collection.families")}: {entries.length} ·{" "}
-        {t(language, "collection.versions")}: {count}
-      </span>
-      <div className="archive-families">
-        {chapters.map((chapter) => (
-          <section
-            key={chapter.id}
-            className={
-              chapter.id === "classic" ? "archive-classics" : "archive-modern"
-            }
-            aria-labelledby={
-              chapter.id === "classic" ? "archive-classics-title" : undefined
-            }
-          >
-            {chapter.id === "classic" && (
-              <header className="section-heading">
-                <div>
-                  <span className="eyebrow">BMW CLASSIC</span>
-                  <h2 id="archive-classics-title">
-                    {language === "en"
-                      ? "Historic BMW cars"
-                      : "Исторические автомобили BMW"}
-                  </h2>
-                  <p>
-                    {language === "en"
-                      ? "The early cars and ideas that shaped BMW, together in one collection."
-                      : "Ранние автомобили и идеи, сформировавшие BMW, — в одной коллекции."}
-                  </p>
-                </div>
-              </header>
-            )}
-            {chapter.id === "classic" ? (
-              <div className="archive-grid">
-                {chapter.entries.flatMap(({ family, generations }) =>
-                  generations.map((g) => (
-                    <article key={g.id} className="classic-card">
-                      <a
-                        className="archive-card"
-                        href={hrefFor(family, g)}
-                        onClick={(event) => follow(event, family, g)}
-                        aria-label={`BMW ${family.name} ${g.code}`}
-                      >
-                        <div className="archive-card-photo">
-                          <VehiclePhoto
-                            photo={g.photo}
-                            compact
-                            language={language}
-                          />
-                        </div>
-                        <div className="archive-card-caption">
-                          <div>
-                            <span>
-                              {g.start}–
-                              {g.end ?? t(language, "collection.present")} ·{" "}
-                              {g.code}
-                            </span>
-                            <h3>BMW {family.name}</h3>
+      <div className="archive-toolbar">
+        <span className="archive-count" role="status">
+          {t(language, "collection.families")}: {entries.length} ·{" "}
+          {t(language, "collection.versions")}: {count}
+        </span>
+        <div className="archive-order">
+          {[false, true].map((value) => (
+            <button
+              key={String(value)}
+              aria-pressed={Boolean(selection.chronological) === value}
+              onClick={() => onChange({ chronological: value })}
+            >
+              {t(language, value ? "chronology.year" : "chronology.family")}
+            </button>
+          ))}
+        </div>
+      </div>
+      {selection.chronological && entries.length > 0 ? (
+        <Chronology {...{ entries, language, hrefFor, follow }} />
+      ) : (
+        <div className="archive-families">
+          {chapters.map((chapter) => (
+            <section
+              key={chapter.id}
+              className={
+                chapter.id === "classic" ? "archive-classics" : "archive-modern"
+              }
+              aria-labelledby={
+                chapter.id === "classic" ? "archive-classics-title" : undefined
+              }
+            >
+              {chapter.id === "classic" && (
+                <header className="section-heading">
+                  <div>
+                    <span className="eyebrow">BMW CLASSIC</span>
+                    <h2 id="archive-classics-title">
+                      {language === "en"
+                        ? "Historic BMW cars"
+                        : "Исторические автомобили BMW"}
+                    </h2>
+                    <p>
+                      {language === "en"
+                        ? "The early cars and ideas that shaped BMW, together in one collection."
+                        : "Ранние автомобили и идеи, сформировавшие BMW, — в одной коллекции."}
+                    </p>
+                  </div>
+                </header>
+              )}
+              {chapter.id === "classic" ? (
+                <div className="archive-grid">
+                  {chapter.entries.flatMap(({ family, generations }) =>
+                    generations.map((g) => (
+                      <article key={g.id} className="classic-card">
+                        <a
+                          className="archive-card"
+                          href={hrefFor(family, g)}
+                          onClick={(event) => follow(event, family, g)}
+                          aria-label={`BMW ${family.name} ${g.code}`}
+                        >
+                          <div className="archive-card-photo">
+                            <VehiclePhoto
+                              photo={g.photo}
+                              compact
+                              language={language}
+                            />
                           </div>
-                          <ArrowUpRight size={23} />
-                        </div>
-                      </a>
+                          <div className="archive-card-caption">
+                            <div>
+                              <span>
+                                {g.start}–
+                                {g.end ?? t(language, "collection.present")} ·{" "}
+                                {g.code}
+                              </span>
+                              <h3>BMW {family.name}</h3>
+                            </div>
+                            <ArrowUpRight size={23} />
+                          </div>
+                        </a>
+                        <button
+                          className="archive-save classic-save"
+                          aria-pressed={saved.includes(family.id)}
+                          aria-label={`${t(language, saved.includes(family.id) ? "collection.saved" : "collection.save")} BMW ${family.name}`}
+                          onClick={() => onSave(family.id)}
+                        >
+                          <Bookmark
+                            size={19}
+                            fill={
+                              saved.includes(family.id)
+                                ? "currentColor"
+                                : "none"
+                            }
+                          />
+                        </button>
+                      </article>
+                    )),
+                  )}
+                </div>
+              ) : (
+                chapter.entries.map(({ family, generations }) => (
+                  <section
+                    className="archive-family"
+                    key={family.id}
+                    aria-labelledby={`family-${family.id}`}
+                  >
+                    <header className="archive-family-heading">
+                      <div>
+                        <span className="eyebrow">
+                          {family.vehicleKind === "Мотоцикл"
+                            ? "BMW MOTORRAD"
+                            : "BMW"}{" "}
+                          ·{" "}
+                          {Math.min(...family.generations.map((g) => g.start))}
+                        </span>
+                        <h2 id={`family-${family.id}`}>{family.name}</h2>
+                      </div>
+                      <p>
+                        {catalogText(language, `family.${family.id}.summary`)}
+                      </p>
                       <button
-                        className="archive-save classic-save"
+                        className="archive-save"
                         aria-pressed={saved.includes(family.id)}
                         aria-label={`${t(language, saved.includes(family.id) ? "collection.saved" : "collection.save")} BMW ${family.name}`}
                         onClick={() => onSave(family.id)}
                       >
                         <Bookmark
-                          size={19}
+                          size={21}
                           fill={
                             saved.includes(family.id) ? "currentColor" : "none"
                           }
                         />
                       </button>
-                    </article>
-                  )),
-                )}
-              </div>
-            ) : (
-              chapter.entries.map(({ family, generations }) => (
-                <section
-                  className="archive-family"
-                  key={family.id}
-                  aria-labelledby={`family-${family.id}`}
-                >
-                  <header className="archive-family-heading">
-                    <div>
-                      <span className="eyebrow">
-                        {family.vehicleKind === "Мотоцикл"
-                          ? "BMW MOTORRAD"
-                          : "BMW"}{" "}
-                        · {Math.min(...family.generations.map((g) => g.start))}
-                      </span>
-                      <h2 id={`family-${family.id}`}>{family.name}</h2>
-                    </div>
-                    <p>
-                      {catalogText(language, `family.${family.id}.summary`)}
-                    </p>
-                    <button
-                      className="archive-save"
-                      aria-pressed={saved.includes(family.id)}
-                      aria-label={`${t(language, saved.includes(family.id) ? "collection.saved" : "collection.save")} BMW ${family.name}`}
-                      onClick={() => onSave(family.id)}
-                    >
-                      <Bookmark
-                        size={21}
-                        fill={
-                          saved.includes(family.id) ? "currentColor" : "none"
-                        }
-                      />
-                    </button>
-                  </header>
-                  <div className="archive-grid">
-                    {generations.map((g) => (
-                      <a
-                        className="archive-card"
-                        key={g.id}
-                        href={hrefFor(family, g)}
-                        onClick={(e) => follow(e, family, g)}
-                        aria-label={`BMW ${family.name} ${g.code} · ${g.start}–${g.end ?? t(language, "collection.present")}`}
-                      >
-                        <div className="archive-card-photo">
-                          <VehiclePhoto
-                            photo={g.photo}
-                            compact
-                            language={language}
-                            planned={modelDossiers[g.id]?.subject}
-                          />
-                          {isFacelift(g) && (
-                            <span className="archive-phase">
-                              {t(language, "collection.facelift")}
-                            </span>
-                          )}
-                        </div>
-                        <div className="archive-card-caption">
-                          <div>
-                            <span>
-                              {g.start}–
-                              {g.end ?? t(language, "collection.present")}
-                            </span>
-                            <h3>{g.code}</h3>
-                          </div>
-                          <ArrowUpRight size={23} />
-                        </div>
-                        {!g.photo && (
-                          <p className="archive-card-note">
-                            {catalogText(
-                              language,
-                              `generation.${g.id}.description`,
+                    </header>
+                    <div className="archive-grid">
+                      {generations.map((g) => (
+                        <a
+                          className="archive-card"
+                          key={g.id}
+                          href={hrefFor(family, g)}
+                          onClick={(e) => follow(e, family, g)}
+                          aria-label={`BMW ${family.name} ${g.code} · ${g.start}–${g.end ?? t(language, "collection.present")}`}
+                        >
+                          <div className="archive-card-photo">
+                            <VehiclePhoto
+                              photo={g.photo}
+                              compact
+                              language={language}
+                              planned={modelDossiers[g.id]?.subject}
+                            />
+                            {isFacelift(g) && (
+                              <span className="archive-phase">
+                                {t(language, "collection.facelift")}
+                              </span>
                             )}
-                          </p>
-                        )}
-                      </a>
-                    ))}
-                  </div>
-                </section>
-              ))
-            )}
-          </section>
-        ))}
-        {!entries.length && (
-          <div className="collection-empty">
-            <h2>{t(language, "collection.empty")}</h2>
-            <p>{t(language, "collection.emptyHint")}</p>
-            <button className="museum-cta" onClick={reset}>
-              {t(language, "collection.reset")}
-            </button>
-          </div>
-        )}
-      </div>
+                          </div>
+                          <div className="archive-card-caption">
+                            <div>
+                              <span>
+                                {g.start}–
+                                {g.end ?? t(language, "collection.present")}
+                              </span>
+                              <h3>{g.code}</h3>
+                            </div>
+                            <ArrowUpRight size={23} />
+                          </div>
+                          {!g.photo && (
+                            <p className="archive-card-note">
+                              {catalogText(
+                                language,
+                                `generation.${g.id}.description`,
+                              )}
+                            </p>
+                          )}
+                        </a>
+                      ))}
+                    </div>
+                  </section>
+                ))
+              )}
+            </section>
+          ))}
+          {!entries.length && (
+            <div className="collection-empty">
+              <h2>{t(language, "collection.empty")}</h2>
+              <p>{t(language, "collection.emptyHint")}</p>
+              <button className="museum-cta" onClick={reset}>
+                {t(language, "collection.reset")}
+              </button>
+            </div>
+          )}
+        </div>
+      )}
     </>
   );
 }
