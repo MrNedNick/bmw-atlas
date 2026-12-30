@@ -1,4 +1,15 @@
 export const ru = {
+  "term.Индия": "Индия",
+  "term.Таиланд": "Таиланд",
+  "term.Бразилия": "Бразилия",
+  "chart.title": "Версии в каталоге по годам",
+  "chart.all": "Все годы",
+  "chart.country": "Сборка",
+  "chart.fuel": "Топливо",
+  "chart.scope":
+    "Кузов и страна сборки относятся ко всему семейству. Топливо указано только для версий с данными о двигателе.",
+  "chart.remove": "Снять фильтр",
+  "chart.back": "Вернуться к фильтрам",
   "viewer.compare": "Сравнить",
   "viewer.single": "Одно фото",
   "viewer.zoom": "Увеличить вдвое",
@@ -515,7 +526,7 @@ export const ru = {
   "collection.title": "История в деталях.",
   "collection.intro":
     "От первых автомобилей до новых BMW. Выберите серию, эпоху или кузов — и рассмотрите каждую версию ближе.",
-  "collection.search": "Найти модель или кузов: M3, E30, X7…",
+  "collection.search": "Модель или кузов: M3, E30…",
   "collection.series": "Серия",
   "collection.era": "Эпоха",
   "collection.body": "Кузов",

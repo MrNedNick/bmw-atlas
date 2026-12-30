@@ -1,3 +1,4 @@
+import { yearCounts } from "./YearChart";
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { families } from "../data/models";
@@ -116,4 +117,47 @@ describe("collection chapters", () => {
     expect(html).toContain('aria-expanded="false"');
     expect(html).toContain('role="status"');
   });
+});
+
+it("counts overlapping versions in each year, including both endpoints and open periods", () => {
+  const items = families.flatMap((f) => f.generations);
+  const counts = yearCounts(items, 1923, 2026);
+  expect(counts).toHaveLength(104);
+  for (const { year, count } of counts) {
+    const matches = collectionSelection(
+      families,
+      { ...selection, filters: { ...EMPTY_FILTERS, year: String(year) } },
+      [],
+    ).flatMap((entry) => entry.generations);
+    expect(count).toBe(matches.length);
+  }
+});
+it("can remove a country, year, fuel and body filter with the panel collapsed", () => {
+  const html = renderToStaticMarkup(
+    <CollectionCatalog
+      expanded={false}
+      onExpandedChange={() => {}}
+      families={families}
+      selection={{
+        ...selection,
+        filters: {
+          ...EMPTY_FILTERS,
+          year: "2020",
+          country: "Германия",
+          body: "Седан",
+          fuel: "Бензин",
+        },
+      }}
+      saved={[]}
+      language="en"
+      onChange={() => {}}
+      onSave={() => {}}
+      onOpen={() => {}}
+      hrefFor={() => "?"}
+    />,
+  );
+  expect(html.match(/aria-label="Remove filter/g)).toHaveLength(4);
+  expect(html).toContain("Assembly · Germany");
+  expect(html).toContain("Fuel · Petrol");
+  expect(html).toContain("Body style · Saloon");
 });

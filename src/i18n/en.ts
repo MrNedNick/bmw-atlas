@@ -1,5 +1,16 @@
 import type { ru } from "./ru";
 export const en: Record<keyof typeof ru, string> = {
+  "term.Индия": "India",
+  "term.Таиланд": "Thailand",
+  "term.Бразилия": "Brazil",
+  "chart.title": "Versions in the collection by year",
+  "chart.all": "All years",
+  "chart.country": "Assembly",
+  "chart.fuel": "Fuel",
+  "chart.scope":
+    "Body and assembly country apply to the family. Fuel filters only include versions with recorded powertrains.",
+  "chart.remove": "Remove filter",
+  "chart.back": "Back to filters",
   "viewer.compare": "Compare",
   "viewer.single": "Single view",
   "viewer.zoom": "Zoom to 200%",
@@ -514,7 +525,7 @@ export const en: Record<keyof typeof ru, string> = {
   "collection.title": "History in every detail.",
   "collection.intro":
     "From the earliest cars to today’s BMWs. Choose a series, an era or a body style, then explore each version up close.",
-  "collection.search": "Find a model or chassis: M3, E30, X7…",
+  "collection.search": "Model or chassis: M3, E30…",
   "collection.series": "Series",
   "collection.era": "Era",
   "collection.body": "Body style",

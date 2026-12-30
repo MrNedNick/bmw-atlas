@@ -1,12 +1,20 @@
+import { YearChart } from "./YearChart";
 import { modelDossiers } from "../data/model-dossiers";
-import { type RefObject, type MouseEvent } from "react";
-import { ArrowUpRight, Bookmark, Search, X } from "lucide-react";
+import {
+  useState,
+  useRef,
+  useEffect,
+  type RefObject,
+  type MouseEvent,
+} from "react";
+import { ArrowUp, ArrowUpRight, Bookmark, Search, X } from "lucide-react";
 import { catalogGroups } from "../data/catalog-groups";
 import type { Filters, Generation, ModelFamily } from "../domain/catalog";
 import { familyMatches, matchesText } from "../domain/catalog";
 import {
   t,
   catalogText,
+  label,
   messages,
   type Locale,
   type MessageKey,
@@ -102,31 +110,93 @@ export function CollectionCatalog({
   onOpen: (family: ModelFamily, generation: Generation) => void;
   hrefFor: (family: ModelFamily, generation: Generation) => string;
 }) {
+  const filtersRef = useRef<HTMLElement>(null);
+  const [outside, setOutside] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) =>
+      setOutside(entry.boundingClientRect.bottom < 0),
+    );
+    observer.observe(filtersRef.current!);
+    return () => observer.disconnect();
+  }, []);
   const entries = collectionSelection(families, selection, saved);
   const count = entries.reduce(
     (total, entry) => total + entry.generations.length,
     0,
   );
+  const all = families.flatMap((f) => f.generations);
+  const first = Math.min(...all.map((g) => g.start));
+  const last = Math.max(
+    new Date().getFullYear(),
+    ...all.map((g) => g.end ?? g.start),
+  );
   const decades = Array.from(
     new Set(
-      families.flatMap((f) =>
-        f.generations.flatMap((g) => {
-          const from = Math.floor(g.start / 10) * 10,
-            to = Math.floor((g.end ?? new Date().getFullYear()) / 10) * 10;
-          return Array.from({ length: (to - from) / 10 + 1 }, (_, i) =>
-            String(from + i * 10),
-          );
-        }),
-      ),
+      all.flatMap((g) => {
+        const from = Math.floor(g.start / 10),
+          to = Math.floor((g.end ?? last) / 10);
+        return Array.from({ length: to - from + 1 }, (_, i) =>
+          String((from + i) * 10),
+        );
+      }),
     ),
   ).sort();
-  const bodies = [...new Set(families.flatMap((f) => f.body))];
-  const activeCount = [
-    selection.collection,
-    selection.decade,
-    selection.phase,
-    ...Object.values(selection.filters),
-  ].filter(Boolean).length;
+  const options = {
+    body: [...new Set(families.flatMap((f) => f.body))],
+    country: [...new Set(families.flatMap((f) => f.countries))],
+    fuel: [...new Set(all.flatMap((g) => g.powertrains.map((p) => p.fuel)))],
+  };
+  const names = {
+    body: t(language, "collection.body"),
+    country: t(language, "chart.country"),
+    fuel: t(language, "chart.fuel"),
+  };
+  const fields = ["body", "country", "fuel"] as const;
+  const display = (field: (typeof fields)[number], value: string) =>
+    field === "body" ? bodyLabel(value, language) : label(language, value);
+  const groups = [
+    { id: "", label: t(language, "collection.all") },
+    ...catalogGroups.map((g) => ({
+      id: g.id,
+      label:
+        g.id === "series"
+          ? t(language, "collection.core")
+          : g.id === "classic"
+            ? t(language, "collection.classic")
+            : g.id === "motorrad"
+              ? t(language, "collection.motorcycles")
+              : g.eyebrow,
+    })),
+  ];
+  const era = (value: string) => value + (language === "ru" ? "-е" : "s");
+  const chips: [string, Partial<CollectionSelection>][] = [];
+  if (selection.collection)
+    chips.push([
+      groups.find((g) => g.id === selection.collection)!.label,
+      { collection: "" },
+    ]);
+  if (selection.decade) chips.push([era(selection.decade), { decade: "" }]);
+  if (selection.phase)
+    chips.push([t(language, "collection.facelift"), { phase: "" }]);
+  if (selection.filters.year)
+    chips.push([
+      selection.filters.year,
+      { filters: { ...selection.filters, year: "" } },
+    ]);
+  if (selection.filters.savedOnly)
+    chips.push([
+      t(language, "my.garage.dc4a1b"),
+      { filters: { ...selection.filters, savedOnly: false } },
+    ]);
+  for (const field of fields) {
+    const value = selection.filters[field];
+    if (value)
+      chips.push([
+        names[field] + " · " + display(field, value),
+        { filters: { ...selection.filters, [field]: "" } },
+      ]);
+  }
+  const activeCount = chips.length + Number(!!selection.filters.query);
   const active = activeCount > 0;
   const reset = () =>
     onChange({
@@ -199,6 +269,7 @@ export function CollectionCatalog({
         <p>{t(language, "collection.intro")}</p>
       </header>
       <section
+        ref={filtersRef}
         className="archive-filters"
         aria-label={t(language, "collection.search")}
       >
@@ -256,20 +327,7 @@ export function CollectionCatalog({
           <div className="archive-filter-row">
             <span>{t(language, "collection.series")}</span>
             <div role="group" aria-label={t(language, "collection.series")}>
-              {[
-                { id: "", label: t(language, "collection.all") },
-                ...catalogGroups.map((g) => ({
-                  id: g.id,
-                  label:
-                    g.id === "series"
-                      ? t(language, "collection.core")
-                      : g.id === "classic"
-                        ? t(language, "collection.classic")
-                        : g.id === "motorrad"
-                          ? t(language, "collection.motorcycles")
-                          : g.eyebrow,
-                })),
-              ].map((g) => (
+              {groups.map((g) => (
                 <button
                   key={g.id}
                   aria-pressed={selection.collection === g.id}
@@ -286,6 +344,24 @@ export function CollectionCatalog({
           </div>
           <div className="archive-filter-row">
             <span>{t(language, "collection.era")}</span>
+            <select
+              className="compact-era"
+              aria-label={t(language, "collection.era")}
+              value={selection.decade}
+              onChange={(event) =>
+                onChange({
+                  decade: event.target.value,
+                  filters: { ...selection.filters, year: "" },
+                })
+              }
+            >
+              <option value="">{t(language, "collection.all")}</option>
+              {decades.map((value) => (
+                <option key={value} value={value}>
+                  {era(value)}
+                </option>
+              ))}
+            </select>
             <div role="group" aria-label={t(language, "collection.era")}>
               {["", ...decades].map((decade) => (
                 <button
@@ -294,35 +370,62 @@ export function CollectionCatalog({
                   onClick={() =>
                     onChange({
                       decade: selection.decade === decade ? "" : decade,
+                      filters: { ...selection.filters, year: "" },
                     })
                   }
                 >
-                  {decade
-                    ? decade + (language === "ru" ? "-е" : "s")
-                    : t(language, "collection.all")}
+                  {decade ? era(decade) : t(language, "collection.all")}
                 </button>
               ))}
             </div>
           </div>
+          {expanded && (
+            <YearChart
+              first={first}
+              last={last}
+              year={selection.filters.year}
+              language={language}
+              onChange={(year) =>
+                onChange({
+                  decade: "",
+                  filters: { ...selection.filters, year },
+                })
+              }
+              generations={collectionSelection(
+                families,
+                {
+                  ...selection,
+                  decade: "",
+                  filters: { ...selection.filters, year: "" },
+                },
+                saved,
+              ).flatMap((entry) => entry.generations)}
+            />
+          )}
           <div className="archive-filter-bottom">
-            <label>
-              {t(language, "collection.body")}
-              <select
-                value={selection.filters.body}
-                onChange={(e) =>
-                  onChange({
-                    filters: { ...selection.filters, body: e.target.value },
-                  })
-                }
-              >
-                <option value="">{t(language, "collection.all")}</option>
-                {bodies.map((body) => (
-                  <option key={body} value={body}>
-                    {bodyLabel(body, language)}
-                  </option>
-                ))}
-              </select>
-            </label>
+            {fields.map((field) => (
+              <label key={field}>
+                {names[field]}
+                <select
+                  name={field}
+                  value={display(field, selection.filters[field])}
+                  onChange={(event) =>
+                    onChange({
+                      filters: {
+                        ...selection.filters,
+                        [field]:
+                          options[field][event.target.selectedIndex - 1] ?? "",
+                      },
+                    })
+                  }
+                >
+                  <option value="">{t(language, "collection.all")}</option>
+                  {options[field].map((value) => (
+                    <option key={value}>{display(field, value)}</option>
+                  ))}
+                </select>
+              </label>
+            ))}
             <button
               className="archive-facelift"
               aria-pressed={selection.phase === "facelift"}
@@ -336,8 +439,38 @@ export function CollectionCatalog({
               {t(language, "collection.facelift")}
             </button>
           </div>
+          <p className="filter-scope">{t(language, "chart.scope")}</p>
         </div>
+        {!!chips.length && (
+          <div className="archive-chips">
+            {chips.map(([title, patch]) => (
+              <button
+                key={title}
+                aria-label={t(language, "chart.remove") + " · " + title}
+                onClick={() => onChange(patch)}
+              >
+                {title}
+                <X size={15} />
+              </button>
+            ))}
+          </div>
+        )}
       </section>
+      {outside && (
+        <button
+          className="back-to-filter"
+          onClick={() => {
+            filtersRef.current?.scrollIntoView({
+              block: "start",
+              behavior: "instant",
+            });
+            inputRef?.current?.focus({ preventScroll: true });
+          }}
+        >
+          <ArrowUp size={18} />
+          {t(language, "chart.back")}
+        </button>
+      )}
       <span className="archive-count" role="status">
         {t(language, "collection.families")}: {entries.length} ·{" "}
         {t(language, "collection.versions")}: {count}
