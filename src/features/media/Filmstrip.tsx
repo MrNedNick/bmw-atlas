@@ -83,6 +83,7 @@ export function Filmstrip({
             )
               return;
             event.preventDefault();
+            event.currentTarget.focus({ preventScroll: true });
             onSelect(item.id);
           }}
           onKeyDown={(event) => {
