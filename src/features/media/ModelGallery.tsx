@@ -1,4 +1,5 @@
 import "./model-gallery.css";
+import { AnglePicker, anglesFor, type AngleControls } from "./AnglePicker";
 import { useRef, useState, useEffect } from "react";
 import {
   ArrowLeft,
@@ -19,7 +20,7 @@ import { modelDossiers } from "../../data/model-dossiers";
 import { VehiclePhoto } from "./VehiclePhoto";
 import { Filmstrip, useSwipe } from "./Filmstrip";
 
-type Props = {
+type Props = AngleControls & {
   family: ModelFamily;
   generation: Generation;
   language: Locale;
@@ -34,6 +35,8 @@ export function ModelGallery({
   language,
   onGeneration,
   against,
+  angle,
+  onAngle,
   hrefForGeneration,
 }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -72,7 +75,32 @@ export function ModelGallery({
     setZoom(false);
     onGeneration(id, id === reference?.id ? generation.id : reference?.id);
   }
-  const swipe = useSwipe(step);
+  const { photo, picked, extra } = anglesFor(generation, angle);
+  const controls = (
+    <AnglePicker
+      generation={generation}
+      language={language}
+      angle={angle}
+      onAngle={
+        onAngle &&
+        ((next) => {
+          setZoom(false);
+          onAngle(next);
+        })
+      }
+    />
+  );
+  const swipe = useSwipe((direction) => {
+    if (!reference && extra.length && onAngle) {
+      const choices = [undefined, ...extra];
+      onAngle(
+        choices[
+          (choices.indexOf(picked) + direction + choices.length) %
+            choices.length
+        ]?.angle,
+      );
+    } else step(direction);
+  });
   function compare() {
     setZoom(false);
     const position = shots.indexOf(generation);
@@ -135,13 +163,14 @@ export function ModelGallery({
     <div className="detail-media-column">
       <div className="detail-visual blue" {...swipe}>
         <VehiclePhoto
-          key={generation.id}
-          photo={generation.photo}
+          key={photo?.url ?? generation.id}
+          photo={photo}
           priority
           language={language}
           planned={dossier?.subject}
           onOpen={() => open()}
         />
+        {controls}
         {generation.photo && (
           <span className="expand-image">
             <Maximize2 size={17} />
@@ -226,6 +255,7 @@ export function ModelGallery({
             <X size={20} />
           </button>
         </header>
+        {viewing && !reference && controls}
         {viewing && (
           <div className="viewer-stage" {...(!zoom ? swipe : {})}>
             {(reference ? [reference, generation] : [generation]).map(
@@ -243,8 +273,14 @@ export function ModelGallery({
                   >
                     <img
                       key={item.id}
-                      src={import.meta.env.BASE_URL + item.photo!.url}
-                      alt={label(language, item.photo!.subject)}
+                      src={
+                        import.meta.env.BASE_URL +
+                        (item === generation ? photo! : item.photo!).url
+                      }
+                      alt={label(
+                        language,
+                        (item === generation ? photo! : item.photo!).subject,
+                      )}
                     />
                   </div>
                   <figcaption aria-live="polite">

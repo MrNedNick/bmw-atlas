@@ -34,7 +34,7 @@ async function readIndex(): Promise<ModelFamily[]> {
               ? "bmw-2-g42"
               : family.generations.at(-1)!.id),
       );
-    if (generation?.photo) {
+    if (generation?.photo && !query.has("angle")) {
       const stem = generation.photo.url
         .split("/")
         .at(-1)!

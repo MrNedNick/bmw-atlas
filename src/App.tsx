@@ -84,6 +84,7 @@ const familyById = Object.fromEntries(
 interface PageState {
   spot?: string;
   chronological?: boolean;
+  angle?: string;
   against?: string;
   view: "catalog" | "models" | "sources" | "photos" | "ateliers" | "m3";
   phase: "" | "facelift";
@@ -107,6 +108,7 @@ function readUrl(): PageState {
   const comparison = q.get("compare") ?? "";
   return {
     chronological: q.get("order") === "year",
+    angle: q.get("angle") ?? undefined,
     against: q.get("against") ?? undefined,
     spot: timeTour.find((entry) => entry.generation.id === spot)?.generation.id,
     view:
@@ -142,6 +144,8 @@ function urlFor(state: PageState) {
   if (state.family) q.set("model", state.family);
   if ((state.family || state.view === "m3") && state.against)
     q.set("against", state.against);
+  if ((state.family || state.view === "m3") && state.angle)
+    q.set("angle", state.angle);
   if (state.generation) q.set("generation", state.generation);
   if (state.comparison) q.set("compare", state.comparison);
   for (const [key, value] of Object.entries(state.filters)) {
@@ -429,6 +433,11 @@ export default function App() {
     const next = { ...state, ...patch };
     if (next.family !== state.family || next.view !== state.view)
       next.against = undefined;
+    if (
+      next.generation !== state.generation ||
+      (!next.family && next.view !== "m3")
+    )
+      next.angle = patch.angle;
     const currentHistory = historyState();
     if (replace) {
       history.replaceState(currentHistory, "", urlFor(next));
@@ -614,6 +623,7 @@ export default function App() {
   };
   const m3Destination: PageState = {
     view: "m3",
+    angle: state.angle,
     family: "",
     generation: family?.id === "bmw-m3" ? (generation?.id ?? "") : "",
     phase: "",
@@ -757,12 +767,21 @@ export default function App() {
               <FamilyDetail
                 family={family}
                 generation={generation}
+                angle={state.angle}
+                onAngle={(angle) =>
+                  navigate({ angle, generation: generation.id }, true)
+                }
                 against={state.against}
                 onGeneration={(id, against) =>
                   navigate({ generation: id, against }, true)
                 }
                 hrefForGeneration={(id) =>
-                  urlFor({ ...state, generation: id, against: undefined })
+                  urlFor({
+                    ...state,
+                    generation: id,
+                    against: undefined,
+                    angle: undefined,
+                  })
                 }
                 onBack={backToModels}
                 saved={saved.includes(family.id)}
@@ -831,6 +850,8 @@ export default function App() {
             </>
           ) : state.view === "m3" ? (
             <M3Evolution
+              angle={state.angle}
+              onAngle={(angle) => navigate({ angle }, true)}
               language={language}
               generation={state.generation}
               against={state.against}

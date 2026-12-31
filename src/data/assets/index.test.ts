@@ -1,3 +1,4 @@
+import { alternatives } from "./angles";
 import { existsSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { allGenerations } from "../models";
@@ -21,8 +22,26 @@ describe("photo asset registry", () => {
     }
   });
 
+  it("links each extra angle to a distinct reference from the same generation and phase", () => {
+    const entries = alternatives.map(
+      (asset) => asset.generationId + "-" + asset.angle,
+    );
+    expect(new Set(entries).size).toBe(entries.length);
+    for (const asset of alternatives) {
+      const cover = assetByGeneration[asset.generationId];
+      expect(cover).toBeDefined();
+      expect(asset.reference?.phase).toBe(cover.reference?.phase);
+      expect(asset.reference?.imageId).not.toBe(cover.reference?.imageId);
+      expect(
+        validateAssetRegistry({ [asset.generationId]: asset }, generationIds),
+      ).toEqual([]);
+    }
+  });
   it("ships optimized images with complete attribution", () => {
-    for (const asset of Object.values(assetByGeneration)) {
+    for (const asset of [
+      ...Object.values(assetByGeneration),
+      ...alternatives,
+    ]) {
       const path = new URL(`../../../public/${asset.url}`, import.meta.url);
       expect(existsSync(path), asset.url).toBe(true);
       expect(
@@ -37,7 +56,10 @@ describe("photo asset registry", () => {
   });
 
   it("ships every responsive cover in both browser formats", () => {
-    for (const asset of Object.values(assetByGeneration)) {
+    for (const asset of [
+      ...Object.values(assetByGeneration),
+      ...alternatives,
+    ]) {
       const stem = asset.url
         .split("/")
         .at(-1)!

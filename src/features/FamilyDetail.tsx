@@ -18,6 +18,7 @@ import { formatVolume, formatYears } from "../domain/catalog";
 import { heroPower, spotlights } from "../data/spotlights";
 import { sourceById } from "../data/sources";
 import { Button } from "../components/button/button";
+import { anglesFor, type AngleControls } from "./media/AnglePicker";
 import { ModelGallery } from "./media/ModelGallery";
 import { RatingsPanel } from "./ratings/RatingsPanel";
 import { RevisionTimeline } from "./timeline/RevisionTimeline";
@@ -40,6 +41,8 @@ export function FamilyDetail({
   generation,
   onGeneration,
   against,
+  angle,
+  onAngle,
   hrefForGeneration,
   onBack,
   saved,
@@ -61,7 +64,8 @@ export function FamilyDetail({
   comparisonHref?: string;
   garageHref?: string;
   language?: Language;
-}) {
+} & AngleControls) {
+  const { photo } = anglesFor(generation, angle);
   const isEnglish = language === "en";
   const spotlight = spotlights[generation.id];
   const dossier = modelDossiers[generation.id];
@@ -351,6 +355,8 @@ export function FamilyDetail({
               onGeneration,
               against,
               hrefForGeneration,
+              angle,
+              onAngle,
             }}
           />
         </section>
@@ -623,32 +629,24 @@ export function FamilyDetail({
               );
             })}
           </div>
-          {generation.photo && (
+          {photo && (
             <details className="photo-details">
               <summary>
-                {copy.photo}: {generation.photo.subject}
+                {copy.photo}: {photo.subject}
                 <ChevronRight size={16} />
               </summary>
               <img
                 loading="lazy"
-                src={import.meta.env.BASE_URL + generation.photo.url}
-                alt={generation.photo.subject}
+                src={import.meta.env.BASE_URL + photo.url}
+                alt={photo.subject}
               />
               <p>
-                <a
-                  href={generation.photo.page}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {generation.photo.author}
+                <a href={photo.page} target="_blank" rel="noreferrer">
+                  {photo.author}
                 </a>{" "}
                 ·{" "}
-                <a
-                  href={generation.photo.licenseUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {generation.photo.license}
+                <a href={photo.licenseUrl} target="_blank" rel="noreferrer">
+                  {photo.license}
                 </a>
                 . {copy.photoNote}
               </p>

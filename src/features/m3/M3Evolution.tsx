@@ -8,6 +8,11 @@ import {
 } from "lucide-react";
 import { useRef } from "react";
 import { t, type Locale } from "../../i18n";
+import {
+  AnglePicker,
+  anglesFor,
+  type AngleControls,
+} from "../media/AnglePicker";
 import { VehicleImage } from "../media/VehicleImage";
 import { useSwipe } from "../media/Filmstrip";
 import {
@@ -40,13 +45,15 @@ export default function M3Evolution({
   against,
   onChange,
   onModel,
+  angle,
+  onAngle,
 }: {
   language: Locale;
   generation: string;
   against?: string;
   onChange: (id: string, against: string) => void;
   onModel: (id: string) => void;
-}) {
+} & AngleControls) {
   const [left, right] = pairFor(generation, against);
   const index = chapters.indexOf(left);
   const viewer = useRef<HTMLDialogElement>(null);
@@ -56,6 +63,15 @@ export default function M3Evolution({
   function step(by: number) {
     select(chapters[(index + by + chapters.length) % chapters.length]);
   }
+  const { photo, picked } = anglesFor(left.generation, angle);
+  const controls = (
+    <AnglePicker
+      generation={left.generation}
+      language={l}
+      angle={angle}
+      onAngle={onAngle}
+    />
+  );
   const swipe = useSwipe(step);
   const arrows = (
     <div className="m3-arrows">
@@ -94,14 +110,15 @@ export default function M3Evolution({
           </button>
         </div>
         <div className="m3-stage" {...swipe}>
+          {controls}
           <button
             className="m3-car"
             aria-label={t(l, "photo.viewer.b585d5") + " · M3 " + left.code}
             onClick={() => viewer.current?.showModal()}
           >
             <VehicleImage
-              key={left.id}
-              photo={left.generation.photo!}
+              key={photo!.url}
+              photo={photo!}
               fetchPriority="high"
               alt={"BMW M3 " + left.code}
             />
@@ -126,7 +143,11 @@ export default function M3Evolution({
           <div className="m3-bottom">
             {arrows}
             <a
-              href={"?view=models&model=bmw-m3&generation=" + left.id}
+              href={
+                "?view=models&model=bmw-m3&generation=" +
+                left.id +
+                (picked ? "&angle=" + picked.angle : "")
+              }
               onClick={(e) => {
                 if (
                   e.button ||
@@ -183,9 +204,10 @@ export default function M3Evolution({
           >
             <X />
           </button>
+          {controls}
           <img
             {...swipe}
-            src={import.meta.env.BASE_URL + left.generation.photo!.url}
+            src={import.meta.env.BASE_URL + photo!.url}
             alt={"BMW M3 " + left.code}
           />
           <div>

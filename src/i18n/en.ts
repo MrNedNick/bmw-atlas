@@ -1,5 +1,10 @@
 import type { ru } from "./ru";
 export const en: Record<keyof typeof ru, string> = {
+  "angle.forward": "Front",
+  "angle.choose": "Viewing angle",
+  "angle.main": "Three-quarter",
+  "angle.rear": "Rear",
+  "angle.front": "Head-on",
   "detail.overview": "Overview",
   "detail.motors": "Engines",
   "detail.plants": "Plants",

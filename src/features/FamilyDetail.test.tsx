@@ -178,3 +178,26 @@ it("puts the section controls first and shows the M3 generation records together
     );
   }
 });
+
+it("keeps the selected angle with the model and falls back to its cover for unknown angles", () => {
+  const family = families.find((f) => f.id === "bmw-m3")!;
+  const render = (angle: string) =>
+    renderToStaticMarkup(
+      <FamilyDetail
+        language="en"
+        family={family}
+        generation={family.generations.at(-1)!}
+        saved={false}
+        onSave={() => {}}
+        onGeneration={() => {}}
+        onBack={() => {}}
+        angle={angle}
+        onAngle={() => {}}
+        hrefForGeneration={(id) => "?generation=" + id}
+      />,
+    );
+  expect(render("rear")).toContain("editorial-bmw-m3-g80-rear.webp");
+  expect(render("rear")).toContain("P90551002");
+  expect(render("bad")).not.toContain("editorial-bmw-m3-g80-rear.webp");
+  expect(render("bad")).toContain("editorial-bmw-m3-g80.webp");
+});

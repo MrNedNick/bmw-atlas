@@ -1,4 +1,9 @@
 export const ru = {
+  "angle.forward": "Спереди",
+  "angle.choose": "Ракурс автомобиля",
+  "angle.main": "Три четверти",
+  "angle.rear": "Сзади",
+  "angle.front": "Анфас",
   "detail.overview": "Обзор",
   "detail.motors": "Моторы",
   "detail.plants": "Выпуск",
